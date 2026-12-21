@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Explore the 38 joins in the two Happy Plants instruction booklets. Compare which drawings LegoSim can read with what happened in a simulated build.">
+<link rel="icon" href="data:,"><title>Reading the 38 joins · Happy Plants · LegoSim</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#1a302c;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:24px clamp(16px,4vw,46px) 60px}
+header,nav,.acts{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #c3cfca;padding-bottom:19px;font-size:.92rem}
+a{color:#065548;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+a:hover{color:#914007}a:focus-visible{outline:3px solid #cc8109;outline-offset:5px}
+small{display:block;font-weight:700;letter-spacing:.085em;text-transform:uppercase;color:#556b61}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.035em;margin:9px 0 15px}
+h2{font-size:1.45rem;line-height:1.24;letter-spacing:-.015em;margin:0 0 .55em}
+h3,p{margin:0 0 12px}p{max-width:78ch}.lead{font-size:1.13rem;max-width:69ch}
+section{margin:32px 0}.acts a{background:#16584b;color:white;text-decoration:none;padding:9px 16px;border-radius:6px;font-weight:600}
+.acts a+a{background:#e3eee7;color:#105347}.acts a:hover{background:#224338;color:#fff}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+figure{margin:0}img{display:block;width:100%;height:auto;border-radius:9px;background:#e7e5de}
+figcaption{font-size:.95rem;line-height:1.48;margin-top:9px;color:#43524e}b{color:#172f29}
+aside{border-left:4px solid #c18719;padding:0 0 0 18px;margin:18px 0}
+footer{padding:18px 0 0;border-top:1px solid #c3cfca;font-size:.94rem}
+@media(max-width:620px){.frames{grid-template-columns:1fr}.acts{gap:10px}section{margin:26px 0}h2{font-size:1.3rem}}
+
+*{min-width:0}.eyebrow{padding-top:20px}.data{font-variant-numeric:tabular-nums}.row{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.split{display:grid;grid-template-columns:1.34fr 1fr;align-items:start;gap:24px}
+button{font:inherit;font-weight:600;appearance:none;text-align:center;border-radius:5px;color:#075145;background:#e4eee8;cursor:pointer;padding:7px 12px;border:1px solid #94a9a2}
+button:hover,button[aria-pressed="true"]{color:#fff;background:#155848;border-color:#155848}button:focus-visible{outline:3px solid #d28d16;outline-offset:4px}
+.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:14px;font-size:.94rem}
+code{overflow-wrap:anywhere}.list{display:grid;gap:14px;margin:10px 0}.item{background:#fff;border-radius:8px;border:1px solid #d8e3da;padding:17px 18px}.item p:last-child{margin:0}
+video{width:100%;display:block;aspect-ratio:4/3;border-radius:9px;background:#17392e}
+.measure{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:10px;align-items:center;padding:11px 8px;border-bottom:1px solid #d0d9d3;font-variant-numeric:tabular-nums}.measure :first-child{font-weight:600}.measure.head{color:#43524e;font-weight:600}
+.track{height:6px;margin-top:6px;background:#dde4e0;border-radius:5px}.bar{height:6px;background:#3b7266;border-radius:5px}.miss .bar{background:#af6017}.miss{background:#f8efe1}
+@media(max-width:780px){.split{grid-template-columns:1fr;gap:16px}.measure{grid-template-columns:1fr 1fr;gap:6px 12px;font-size:.95rem;padding:12px}.measure.head{display:none}.measure>div:before{content:attr(data-k);font-size:.8rem;color:#535e59;font-weight:400;display:block}}
+
+
+.grade{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+h3{font-size:1.04rem;margin:0}.flag{color:#8d430c}.pass{color:#03604f}.tag{font-size:.82rem;font-weight:650;padding:3px 9px;border-radius:5px;background:#f9eedc}.pass.tag{background:#e4f2ec}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.books strong{font-size:1.4rem}.books .track{height:9px;margin:9px 0 8px}.track{background:#eed9c4}
+.list{grid-template-columns:1fr 1fr}.list article{display:flex;flex-direction:column;gap:7px}.list article p{margin:0}.list article nav{margin-top:auto;font-size:.93rem}
+[hidden]{display:none!important}.list article nav+nav{margin-top:0}
+summary{cursor:pointer;color:#095549;font-weight:600}#count{display:block;margin:12px 0 8px}
+.sub{font-size:.9rem;color:#48635e}.lead strong{color:#084e43}section{scroll-margin-top:16px}
+@media(max-width:680px){.list,.books{grid-template-columns:1fr}header{gap:5px}.buttons{gap:6px}.item{padding:13px}button{padding:7px 10px}}
+
+:root{font-variant-numeric:tabular-nums}
+h2{font-size:clamp(1.4rem,3.2vw,1.8rem)}h3{font-size:1.12rem}
+header{gap:12px}section{margin:34px 0}section+section{border-top:1px solid #c3cfca;padding-top:27px}
+#intro{margin-top:27px}#intro .books{margin:23px 0}
+.books strong{line-height:1.3;display:block;margin:.25rem 0}
+.books .item.yellow{border-top:4px solid #cc8b18}.books .item.blue{border-top:4px solid #397295}
+.books .track{background:#e5e9e4;height:10px;margin:9px 0 10px}.bar{background:#1d6754}
+.item small{font-size:.75rem}.item h3{margin-bottom:7px}.item .grade h3{margin:0}
+.grade{margin-bottom:1px}.grade h3 a{color:#1a302c;text-decoration:none}.grade h3 a:hover{text-decoration:underline}
+.compare .item{display:flex;flex-direction:column}.compare .item nav{margin-top:auto}
+.compare h3{font-size:1.28rem;margin:4px 0 10px}.compare nav{gap:6px 16px}
+.compare .sub{padding-top:6px}
+.skip{position:absolute;left:-200vw;top:6px}.skip:focus{left:6px;background:white;border:1px solid;padding:.5rem}
+.matrix{border:1px solid #cadad1;border-radius:8px;background:#fff;overflow:hidden}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.95rem}
+thead{font-size:.84rem;line-height:1.2;background:#e0ede6;color:#1c473b}
+td,th{padding:9px 15px;border-bottom:1px solid #dfebe5}
+tbody tr:last-child>*{border:0}.frame{text-align:right}tr.stop{background:#fff0d8}tr.stop td:nth-child(3){color:#7d3b0a;font-weight:700}
+tbody tr:not(.stop):hover{background:#eef6f1}.matrix a{display:inline-block;padding:3px 5px}
+caption{text-align:left;font-weight:600;padding:10px 15px}
+.join{margin-top:4px!important;display:flex;gap:4px 15px;justify-content:space-between;align-items:center;border-top:1px solid #dbe5df;padding:7px 0 3px}
+.join .editions{display:flex;gap:12px}.join a{padding:5px 0}
+.source{margin-top:auto}.item{overflow-wrap:anywhere}.source .sub{margin:6px 0!important}
+article:target,.join:target,article.selected{outline:3px solid #926018;outline-offset:2px}
+.join:target{background:#fff2d9}.item,.join{scroll-margin-top:20px}
+#evidence nav{gap:8px 19px}details{background:#fff;border-radius:8px;padding:12px 15px;border:1px solid #cadad1}
+details nav{padding-top:12px}summary:focus-visible{outline:3px solid #855900;outline-offset:3px}
+button:focus-visible,a:focus-visible{outline-color:#8a5200}
+section[tabindex="-1"]:focus{outline:none}.acts a:focus-visible{outline:3px solid #8a5200}
+@media(max-width:590px){.frame{display:none}td,th{padding:9px 7px}table{font-size:.88rem}.line td{line-height:1.35}caption{font-size:.88rem;padding:10px 8px}
+thead{font-size:.82rem}.acts a{padding:9px 11px}.join{font-size:.89rem!important}.acts{gap:7px}.buttons button{min-height:42px}
+section{margin:24px 0}section+section{padding-top:21px}#intro .books{gap:10px}.join a{padding:7px 0}}
+
+.books .bar{height:100%}.blue .bar{background:#385e88}.track{background:#e4e7df}
+.item.blue,.item.yellow{border-top:3px solid #bb7918}.item.blue{border-top-color:#467298}
+@media(max-width:720px){.books,.list{grid-template-columns:minmax(0,1fr)}}
+.no-film{border-top:1px solid #dbe5df;padding:10px 0 1px;color:#49615a;font-size:.91rem}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
+.methods article{padding:16px;background:white;border-radius:8px;border:1px solid #cadad1}
+.methods h3{margin:5px 0 8px}.methods p{margin-bottom:0}
+.methods strong{display:block;font-weight:650;color:#16584b;font-size:1.52rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.methods article:last-child{background:#e4f1eb;border-color:#b4cbbe}
+@media(max-width:650px){.methods{grid-template-columns:1fr;gap:10px}.methods strong{font-size:1.32rem}.methods h3{font-size:1rem}}
+.matrix .frame{font-variant-numeric:tabular-nums}p a{font-weight:550}
+header nav a,footer nav a{display:inline-flex;align-items:center;min-height:26px}
+@media print{.buttons,.skip,.acts,header nav{display:none!important}.list article[hidden]{display:flex!important}article{break-inside:avoid}}
+</style></head><body><main>
+<a class="skip" href="#drawings">Skip to all drawings</a>
+<header><b>LegoSim &nbsp; / &nbsp; Happy Plants</b>
+<nav aria-label="Report navigation"><a href="../index.html">Reports</a><a href="../watch/index.html#e0002/raw/11447">Booklet 1 video</a><a href="#evidence">How we checked</a></nav></header>
+<section id="intro">
+<small>Instruction study · Both booklets</small>
+<h1>11 of 38 joins are readable</h1>
+<p class="lead">A join connects a section built separately to the main model. LegoSim can now identify the attachment shown in two more drawings. One shows a module sliding onto a shaft on the yellow planter. The other shows where two matching modules fit on the blue planter.</p>
+<div class="books">
+<div class="item yellow"><small>Booklet 1 · Yellow planter</small><strong>9 of 14 joins</strong>
+<div class="track" aria-hidden="true"><div class="bar" style="width:64.286%"></div></div>
+<a href="#b1s37">Step 37</a> is newly readable. <a href="#b1s38">Step 38</a> combines a turn and a join, which still blocks the reader.</div>
+<div class="item blue"><small>Booklet 2 · Blue planter</small><strong>2 of 24 joins</strong>
+<div class="track" aria-hidden="true"><div class="bar" style="width:8.333%"></div></div>
+<a href="#b2s2">Step 2</a> shows both copies. The socket tests used supplied modules. The earlier blue build has recorded actions but no video.</div>
+</div>
+<aside><b>What did the simulator actually complete?</b> Seven of the first nine yellow joins passed a geometry check when tested separately. Only three passed in sequence. These tests reused earlier assisted decisions, so they leave automatic recovery unproven.</aside>
+<nav class="acts" aria-label="Explore this review"><a href="#compare">Compare the two drawings</a><a href="#geometry">Check the first nine joins</a><a href="#drawings">Explore all 38 joins</a></nav>
+</section>
+<section id="compare" tabindex="-1"><h2>What did the two drawings reveal?</h2>
+<p>For both drawings, the reader needs evidence that the builder saw an earlier step and installed two pieces on the receiving assembly. A close view reveals the group and its landmark. The simulator checks the observed receiving piece again before attempting the join.</p>
+<div class="books compare">
+<article class="item yellow"><small>Yellow · Booklet 1 · Page 26</small><h3>Step 37 · One shaft</h3>
+<p>The collar marks where the incoming module rests. The geometry check measured engagement through all three sleeves. It also verified the seam where the parts rest together. That seam contributes no extra snap depth.</p>
+<p>A fixed camera saw 163 pixels of the symbol. Covering the detail with a wrist hid it completely.</p>
+<p class="sub">The assisted video opens at frame 47,674. The join occurred at frame 48,170.</p>
+<nav aria-label="Yellow Step 37"><a href="../watch/index.html#e0011/raw/47674">Raw video</a><a href="../watch/index.html#e0011/guided/47674">Guided video</a><a href="#b1s37-join-1">Join details</a></nav>
+</article>
+<article class="item blue"><small>Blue · Booklet 2 · Page 4</small><h3>Step 2 · Two matching copies</h3>
+<p>Both copies attached to separate sockets in a geometry test with supplied modules, observations and requests. The check also passed after rotating the receiver 90°, changing the identifiers and switching hands. Swapping the sockets failed.</p>
+<p>With two synthetic placements supplied, a fixed camera saw 115 pixels of the symbol. The same obstruction hid all of them.</p>
+<p class="sub">The earlier build has two action records for this drawing. There is no blue video.</p>
+<nav aria-label="Blue Step 2"><a href="#b2s2">Drawing details</a><a href="#evidence">Test conditions</a></nav>
+</article></div>
+<aside>These visibility checks used stationary paper and a controlled obstruction. They earned no placement credit. The yellow videos show earlier assisted work. The new checks produced no footage.</aside>
+</section>
+<section id="geometry" tabindex="-1"><h2>Seven joins passed alone. Three passed in order.</h2>
+<p>Each individual check starts with the earlier work supplied. It uses the recorded decision and reconstructs the check of the receiving piece. The ordered test stops counting at the first unresolved join. Select a step and join to read its summary.</p>
+<div class="matrix"><table><caption>First nine yellow joins in recorded order</caption>
+<thead><tr><th scope="col">Step · Join</th><th scope="col">Individual check</th><th scope="col">In order</th><th scope="col" class="frame">Join frame</th></tr></thead><tbody>
+<tr class="line"><th scope="row"><a aria-label="Step 9, join 1, at frame 11,810" href="#b1s9-join-1">9 · 1</a></th>
+<td class="pass">Passed with warning</td><td>Counted · 1</td><td class="frame">11,810</td></tr>
+<tr class="line"><th scope="row"><a aria-label="Step 9, join 2, at frame 12,043" href="#b1s9-join-2">9 · 2</a></th>
+<td class="pass">Passed with warning</td><td>Counted · 2</td><td class="frame">12,043</td></tr>
+<tr class="line"><th scope="row"><a aria-label="Step 10, join 1, at frame 13,584" href="#b1s10-join-1">10 · 1</a></th>
+<td class="pass">Passed</td><td>Counted · 3</td><td class="frame">13,584</td></tr>
+<tr class="line stop"><th scope="row"><a aria-label="Step 10, join 2, at frame 13,798" href="#b1s10-join-2">10 · 2</a></th>
+<td class="flag">Unverified look</td><td>Stopped here</td><td class="frame">13,798</td></tr>
+<tr class="line"><th scope="row"><a aria-label="Step 18, join 1, at frame 30,374" href="#b1s18-join-1">18 · 1</a></th>
+<td class="pass">Passed with warning</td><td>Beyond stop</td><td class="frame">30,374</td></tr>
+<tr class="line"><th scope="row"><a aria-label="Step 23, join 1, at frame 34,828" href="#b1s23-join-1">23 · 1</a></th>
+<td class="pass">Passed with warning</td><td>Beyond stop</td><td class="frame">34,828</td></tr>
+<tr class="line"><th scope="row"><a aria-label="Step 31, join 1, at frame 40,563" href="#b1s31-join-1">31 · 1</a></th>
+<td class="flag">Unverified look</td><td>Beyond stop</td><td class="frame">40,563</td></tr>
+<tr class="line"><th scope="row"><a aria-label="Step 35, join 1, at frame 44,487" href="#b1s35-join-1">35 · 1</a></th>
+<td class="pass">Passed with warning</td><td>Beyond stop</td><td class="frame">44,487</td></tr>
+<tr class="line"><th scope="row"><a aria-label="Step 37, join 1, at frame 48,170" href="#b1s37-join-1">37 · 1</a></th>
+<td class="pass">Passed with warning</td><td>Beyond stop</td><td class="frame">48,170</td></tr>
+</tbody></table></div>
+<aside><b>Why the second join of Step 10 stopped.</b> The recorded landmark symbols differed from the current drawing for both joins in Step 10. The <a href="#b1s10-join-1">first</a> met the ordinary pose check. The <a href="#b1s10-join-2">second</a> needed matching observations to continue with an earlier alignment warning. <a href="#b1s31-join-1">Step 31</a> had the same gap when tested separately.</aside>
+<p><b>What a warning means.</b> Six individual checks verified the motion relative to an observed mount while preserving an earlier alignment discrepancy. The receiver must stay fixed during the command, even when moving it would restore the nominal pose.</p>
+<p>At <a href="#b1s37">Step 37</a>, the earlier offset was about 0.02 mm. All 80 installed pieces and their connections matched the recorded result. Six loose pieces shifted. The final geometry check still uses the original tolerance.</p>
+</section>
+<section id="drawings" tabindex="-1"><h2>Join drawings by step</h2>
+<p>A drawing can show several joins. Readable means the software can identify the instruction. Completing it still requires a clear view, the right choice and a physical attachment.</p>
+<p class="sub">Yellow video links open at the start of the recorded action. The frame beside each link marks the actual join. Blue cards summarize the action records. There is no video for Booklet 2.</p>
+<div class="buttons" id="filters" role="group" aria-label="Filter drawings" hidden><button type="button" data-view="all" aria-controls="cards" aria-pressed="true">All drawings</button><button type="button" data-view="new" aria-controls="cards" aria-pressed="false">Two new reads</button><button type="button" data-view="1" aria-controls="cards" aria-pressed="false">Yellow</button><button type="button" data-view="2" aria-controls="cards" aria-pressed="false">Blue</button><button type="button" data-view="blocked" aria-controls="cards" aria-pressed="false">Needs work</button><button type="button" data-view="ready" aria-controls="cards" aria-pressed="false">Readable</button></div>
+<output id="count" aria-live="polite" aria-atomic="true">24 drawings · 38 joins</output>
+<div class="list" id="cards"><article id="b1s9" data-state="ready" data-book="1" data-joins="2" tabindex="-1" class="item" aria-labelledby="b1s9-label">
+<div class="grade"><h3 id="b1s9-label"><a href="#b1s9">Yellow · Step 9</a></h3><span class="tag pass">Readable</span></div>
+<p class="sub">Booklet 1 · Page 10 · 2 joins</p>
+<p>Both attachments passed in order. Both retained an earlier alignment warning.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s9-join-1" tabindex="-1" aria-label="Yellow Step 9, join 1"><span><b>Join 1</b> · Frame 11,810</span><span class="editions"><a href="../watch/index.html#e0002/raw/11447" aria-label="Yellow Step 9, join 1, Raw">Raw</a><a href="../watch/index.html#e0002/guided/11447" aria-label="Yellow Step 9, join 1, Guided">Guided</a></span></nav><nav class="join" id="b1s9-join-2" tabindex="-1" aria-label="Yellow Step 9, join 2"><span><b>Join 2</b> · Frame 12,043</span><span class="editions"><a href="../watch/index.html#e0003/raw/11842" aria-label="Yellow Step 9, join 2, Raw">Raw</a><a href="../watch/index.html#e0003/guided/11842" aria-label="Yellow Step 9, join 2, Guided">Guided</a></span></nav></div></article>
+<article id="b1s10" data-state="ready" data-book="1" data-joins="2" tabindex="-1" class="item" aria-labelledby="b1s10-label">
+<div class="grade"><h3 id="b1s10-label"><a href="#b1s10">Yellow · Step 10</a></h3><span class="tag pass">Readable</span></div>
+<p class="sub">Booklet 1 · Page 11 · 2 joins</p>
+<p>The first join met the ordinary pose check. The second needed a matching landmark observation and stopped the sequence.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s10-join-1" tabindex="-1" aria-label="Yellow Step 10, join 1"><span><b>Join 1</b> · Frame 13,584</span><span class="editions"><a href="../watch/index.html#e0004/raw/13207" aria-label="Yellow Step 10, join 1, Raw">Raw</a><a href="../watch/index.html#e0004/guided/13207" aria-label="Yellow Step 10, join 1, Guided">Guided</a></span></nav><nav class="join" id="b1s10-join-2" tabindex="-1" aria-label="Yellow Step 10, join 2"><span><b>Join 2</b> · Frame 13,798</span><span class="editions"><a href="../watch/index.html#e0005/raw/13616" aria-label="Yellow Step 10, join 2, Raw">Raw</a><a href="../watch/index.html#e0005/guided/13616" aria-label="Yellow Step 10, join 2, Guided">Guided</a></span></nav></div></article>
+<article id="b1s18" data-state="ready" data-book="1" data-joins="1" tabindex="-1" class="item" aria-labelledby="b1s18-label">
+<div class="grade"><h3 id="b1s18-label"><a href="#b1s18">Yellow · Step 18</a></h3><span class="tag pass">Readable</span></div>
+<p class="sub">Booklet 1 · Page 15 · 1 join</p>
+<p>This attachment passed on its own with an alignment warning. Earlier work was supplied.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s18-join-1" tabindex="-1" aria-label="Yellow Step 18, join 1"><span><b>Join 1</b> · Frame 30,374</span><span class="editions"><a href="../watch/index.html#e0006/raw/29891" aria-label="Yellow Step 18, join 1, Raw">Raw</a><a href="../watch/index.html#e0006/guided/29891" aria-label="Yellow Step 18, join 1, Guided">Guided</a></span></nav></div></article>
+<article id="b1s23" data-state="ready" data-book="1" data-joins="1" tabindex="-1" class="item" aria-labelledby="b1s23-label">
+<div class="grade"><h3 id="b1s23-label"><a href="#b1s23">Yellow · Step 23</a></h3><span class="tag pass">Readable</span></div>
+<p class="sub">Booklet 1 · Page 18 · 1 join</p>
+<p>A separate assembly drawing follows a page turn. The isolated check added six connections and retained a warning.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s23-join-1" tabindex="-1" aria-label="Yellow Step 23, join 1"><span><b>Join 1</b> · Frame 34,828</span><span class="editions"><a href="../watch/index.html#e0007/raw/33994" aria-label="Yellow Step 23, join 1, Raw">Raw</a><a href="../watch/index.html#e0007/guided/33994" aria-label="Yellow Step 23, join 1, Guided">Guided</a></span></nav></div></article>
+<article id="b1s31" data-state="ready" data-book="1" data-joins="1" tabindex="-1" class="item" aria-labelledby="b1s31-label">
+<div class="grade"><h3 id="b1s31-label"><a href="#b1s31">Yellow · Step 31</a></h3><span class="tag pass">Readable</span></div>
+<p class="sub">Booklet 1 · Page 22 · 1 join</p>
+<p>The drawing is eligible. The recorded landmark symbols do not match the observation needed for this attachment.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s31-join-1" tabindex="-1" aria-label="Yellow Step 31, join 1"><span><b>Join 1</b> · Frame 40,563</span><span class="editions"><a href="../watch/index.html#e0008/raw/40367" aria-label="Yellow Step 31, join 1, Raw">Raw</a><a href="../watch/index.html#e0008/guided/40367" aria-label="Yellow Step 31, join 1, Guided">Guided</a></span></nav></div></article>
+<article id="b1s35" data-state="ready" data-book="1" data-joins="1" tabindex="-1" class="item" aria-labelledby="b1s35-label">
+<div class="grade"><h3 id="b1s35-label"><a href="#b1s35">Yellow · Step 35</a></h3><span class="tag pass">Readable</span></div>
+<p class="sub">Booklet 1 · Page 24 · 1 join</p>
+<p>A separate drawing sits beside the previous instruction. The isolated check added six connections and retained a warning.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s35-join-1" tabindex="-1" aria-label="Yellow Step 35, join 1"><span><b>Join 1</b> · Frame 44,487</span><span class="editions"><a href="../watch/index.html#e0009/raw/43995" aria-label="Yellow Step 35, join 1, Raw">Raw</a><a href="../watch/index.html#e0009/guided/43995" aria-label="Yellow Step 35, join 1, Guided">Guided</a></span></nav></div></article>
+<article id="b1s37" data-state="ready" data-book="1" data-joins="1" data-new="yes" tabindex="-1" class="item" aria-labelledby="b1s37-label">
+<div class="grade"><h3 id="b1s37-label"><a href="#b1s37">Yellow · Step 37</a></h3><span class="tag pass">Newly readable</span></div>
+<p class="sub">Booklet 1 · Page 26 · 1 join</p>
+<p>One module slides onto a shaft. Each of the three sleeves engaged. The collar seam was checked separately.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s37-join-1" tabindex="-1" aria-label="Yellow Step 37, join 1"><span><b>Join 1</b> · Frame 48,170</span><span class="editions"><a href="../watch/index.html#e0011/raw/47674" aria-label="Yellow Step 37, join 1, Raw">Raw</a><a href="../watch/index.html#e0011/guided/47674" aria-label="Yellow Step 37, join 1, Guided">Guided</a></span></nav></div></article>
+<article id="b1s38" data-state="blocked" data-book="1" data-joins="1" tabindex="-1" class="item" aria-labelledby="b1s38-label">
+<div class="grade"><h3 id="b1s38-label"><a href="#b1s38">Yellow · Step 38</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 1 · Page 27 · 1 join</p>
+<p>This instruction combines a turn with a join. The reader still handles them separately.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s38-join-1" tabindex="-1" aria-label="Yellow Step 38, join 1"><span><b>Join 1</b> · Frame 58,286</span><span class="editions"><a href="../watch/index.html#e0012/raw/57956" aria-label="Yellow Step 38, join 1, Raw">Raw</a><a href="../watch/index.html#e0012/guided/57956" aria-label="Yellow Step 38, join 1, Guided">Guided</a></span></nav></div></article>
+<article id="b1s40" data-state="blocked" data-book="1" data-joins="2" tabindex="-1" class="item" aria-labelledby="b1s40-label">
+<div class="grade"><h3 id="b1s40-label"><a href="#b1s40">Yellow · Step 40</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 1 · Page 29 · 2 joins</p>
+<p>The preceding step offers no verified landmark for this attachment.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s40-join-1" tabindex="-1" aria-label="Yellow Step 40, join 1"><span><b>Join 1</b> · Frame 71,688</span><span class="editions"><a href="../watch/index.html#e0013/raw/71263" aria-label="Yellow Step 40, join 1, Raw">Raw</a><a href="../watch/index.html#e0013/guided/71263" aria-label="Yellow Step 40, join 1, Guided">Guided</a></span></nav><nav class="join" id="b1s40-join-2" tabindex="-1" aria-label="Yellow Step 40, join 2"><span><b>Join 2</b> · Frame 71,866</span><span class="editions"><a href="../watch/index.html#e0014/raw/71720" aria-label="Yellow Step 40, join 2, Raw">Raw</a><a href="../watch/index.html#e0014/guided/71720" aria-label="Yellow Step 40, join 2, Guided">Guided</a></span></nav></div></article>
+<article id="b1s42" data-state="blocked" data-book="1" data-joins="1" tabindex="-1" class="item" aria-labelledby="b1s42-label">
+<div class="grade"><h3 id="b1s42-label"><a href="#b1s42">Yellow · Step 42</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 1 · Page 30 · 1 join</p>
+<p>The indexed contacts do not establish a single connected receiving assembly.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s42-join-1" tabindex="-1" aria-label="Yellow Step 42, join 1"><span><b>Join 1</b> · Frame 75,435</span><span class="editions"><a href="../watch/index.html#e0015/raw/75191" aria-label="Yellow Step 42, join 1, Raw">Raw</a><a href="../watch/index.html#e0015/guided/75191" aria-label="Yellow Step 42, join 1, Guided">Guided</a></span></nav></div></article>
+<article id="b1s43" data-state="blocked" data-book="1" data-joins="1" tabindex="-1" class="item" aria-labelledby="b1s43-label">
+<div class="grade"><h3 id="b1s43-label"><a href="#b1s43">Yellow · Step 43</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 1 · Page 31 · 1 join</p>
+<p>The previous drawing ends with a join. This layout needs a preceding placement.</p><div class="source"><p class="sub">Assisted simulation</p><nav class="join" id="b1s43-join-1" tabindex="-1" aria-label="Yellow Step 43, join 1"><span><b>Join 1</b> · Frame 75,830</span><span class="editions"><a href="../watch/index.html#e0016/raw/75467" aria-label="Yellow Step 43, join 1, Raw">Raw</a><a href="../watch/index.html#e0016/guided/75467" aria-label="Yellow Step 43, join 1, Guided">Guided</a></span></nav></div></article>
+<article id="b2s2" data-state="ready" data-book="2" data-joins="2" data-new="yes" tabindex="-1" class="item" aria-labelledby="b2s2-label">
+<div class="grade"><h3 id="b2s2-label"><a href="#b2s2">Blue · Step 2</a></h3><span class="tag pass">Newly readable</span></div>
+<p class="sub">Booklet 2 · Page 4 · 2 joins</p>
+<p>Two matching copies use separate sockets on the same receiver. With earlier work supplied, each copy engaged two connectors in a geometry test.</p><div class="source"><p class="no-film">2 recorded joins · No video</p></div></article>
+<article id="b2s5" data-state="blocked" data-book="2" data-joins="2" tabindex="-1" class="item" aria-labelledby="b2s5-label">
+<div class="grade"><h3 id="b2s5-label"><a href="#b2s5">Blue · Step 5</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 6 · 2 joins</p>
+<p>The preceding step offers no verified landmark for this attachment.</p><div class="source"><p class="no-film">2 recorded joins · No video</p></div></article>
+<article id="b2s8" data-state="blocked" data-book="2" data-joins="2" tabindex="-1" class="item" aria-labelledby="b2s8-label">
+<div class="grade"><h3 id="b2s8-label"><a href="#b2s8">Blue · Step 8</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 7 · 2 joins</p>
+<p>The preceding step offers no verified landmark for this attachment.</p><div class="source"><p class="no-film">2 recorded joins · No video</p></div></article>
+<article id="b2s12" data-state="blocked" data-book="2" data-joins="2" tabindex="-1" class="item" aria-labelledby="b2s12-label">
+<div class="grade"><h3 id="b2s12-label"><a href="#b2s12">Blue · Step 12</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 9 · 2 joins</p>
+<p>The recorded movement could not be reconciled with the mounting points.</p><div class="source"><p class="no-film">2 recorded joins · No video</p></div></article>
+<article id="b2s22" data-state="blocked" data-book="2" data-joins="1" tabindex="-1" class="item" aria-labelledby="b2s22-label">
+<div class="grade"><h3 id="b2s22-label"><a href="#b2s22">Blue · Step 22</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 15 · 1 join</p>
+<p>The reader does not support this arrangement of drawings.</p><div class="source"><p class="no-film">1 recorded join · No video</p></div></article>
+<article id="b2s34" data-state="blocked" data-book="2" data-joins="2" tabindex="-1" class="item" aria-labelledby="b2s34-label">
+<div class="grade"><h3 id="b2s34-label"><a href="#b2s34">Blue · Step 34</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 22 · 2 joins</p>
+<p>Several installed pieces could serve as the landmark.</p><div class="source"><p class="no-film">2 recorded joins · No video</p></div></article>
+<article id="b2s35" data-state="blocked" data-book="2" data-joins="1" tabindex="-1" class="item" aria-labelledby="b2s35-label">
+<div class="grade"><h3 id="b2s35-label"><a href="#b2s35">Blue · Step 35</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 23 · 1 join</p>
+<p>The previous drawing ends with a join. This layout needs a preceding placement.</p><div class="source"><p class="no-film">1 recorded join · No video</p></div></article>
+<article id="b2s39" data-state="blocked" data-book="2" data-joins="1" tabindex="-1" class="item" aria-labelledby="b2s39-label">
+<div class="grade"><h3 id="b2s39-label"><a href="#b2s39">Blue · Step 39</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 26 · 1 join</p>
+<p>The reader could not tell the ends of the module apart.</p><div class="source"><p class="no-film">1 recorded join · No video</p></div></article>
+<article id="b2s40" data-state="blocked" data-book="2" data-joins="1" tabindex="-1" class="item" aria-labelledby="b2s40-label">
+<div class="grade"><h3 id="b2s40-label"><a href="#b2s40">Blue · Step 40</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 26 · 1 join</p>
+<p>An earlier attachment still needs verification.</p><div class="source"><p class="no-film">1 recorded join · No video</p></div></article>
+<article id="b2s41" data-state="blocked" data-book="2" data-joins="4" tabindex="-1" class="item" aria-labelledby="b2s41-label">
+<div class="grade"><h3 id="b2s41-label"><a href="#b2s41">Blue · Step 41</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 27 · 4 joins</p>
+<p>This drawing calls for more attachments than the reader can distinguish.</p><div class="source"><p class="no-film">4 recorded joins · No video</p></div></article>
+<article id="b2s42" data-state="blocked" data-book="2" data-joins="4" tabindex="-1" class="item" aria-labelledby="b2s42-label">
+<div class="grade"><h3 id="b2s42-label"><a href="#b2s42">Blue · Step 42</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 28 · 4 joins</p>
+<p>This drawing calls for more attachments than the reader can distinguish.</p><div class="source"><p class="no-film">4 recorded joins · No video</p></div></article>
+<article id="b2s43" data-state="blocked" data-book="2" data-joins="1" tabindex="-1" class="item" aria-labelledby="b2s43-label">
+<div class="grade"><h3 id="b2s43-label"><a href="#b2s43">Blue · Step 43</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 29 · 1 join</p>
+<p>An earlier attachment still needs verification.</p><div class="source"><p class="no-film">1 recorded join · No video</p></div></article>
+<article id="b2s44" data-state="blocked" data-book="2" data-joins="1" tabindex="-1" class="item" aria-labelledby="b2s44-label">
+<div class="grade"><h3 id="b2s44-label"><a href="#b2s44">Blue · Step 44</a></h3><span class="tag flag">Needs work</span></div>
+<p class="sub">Booklet 2 · Page 30 · 1 join</p>
+<p>The previous drawing ends with a join. This layout needs a preceding placement.</p><div class="source"><p class="no-film">1 recorded join · No video</p></div></article></div>
+</section>
+<section id="evidence" tabindex="-1"><h2>How more drawings became readable</h2>
+<p>Each reader examined the same 38 joins. The two new drawings test different problems. The yellow one includes a resting seam. The blue one shows two matching copies.</p>
+<div class="methods">
+<article><strong>6 of 38</strong><h3>In order</h3><p>The first reader recognizes joins in the numbered sequence.</p></article>
+<article><strong>8 of 38</strong><h3>Separate drawings</h3><p>The next reader also recognizes a drawing devoted to joining a module, including after a page turn.</p></article>
+<article><strong>11 of 38</strong><h3>Receiving pieces</h3><p>The latest reader uses an observed landmark on the receiving assembly. Two more drawings account for three more joins.</p></article>
+</div>
+<p>The latest reader includes separate assembly drawings and requires a check of the piece the builder saw. Both earlier readers remain available.</p>
+<p>Two tests restored the starting state before the first decision or video frame. The simulator rejected three conflicting settings with the extra review turned off and four with it turned on. In all 20 tests where the earlier installation could no longer be verified, the reader withheld the attachment detail.</p>
+<p>The software library passed 884 tests. Each of the 12 authoring workflows was checked in both modes. These checks leave independent construction, final geometry, motion quality and benchmark acceptance open.</p>
+<nav class="acts" aria-label="Further results"><a href="../recovery/index.html">Explore the 43 recovery cases</a><a href="../report/index.html#transfer">What transfers to another build?</a></nav>
+</section>
+<footer><nav aria-label="Page footer"><a href="../index.html">All reports</a><a href="#compare">Compare drawings</a><a href="#drawings">All drawings</a><a href="#intro">Top</a></nav></footer>
+</main><script src="filters.js"></script></body></html>

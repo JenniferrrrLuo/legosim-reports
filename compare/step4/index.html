@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';media-src 'self';img-src data:;object-src 'none';base-uri 'none';connect-src 'none';form-action 'none'">
+<link rel="icon" href="data:,"><title>Step 4 in motion &middot; LegoSim</title>
+<style>
+:root{color-scheme:light;--ink:#123336;--muted:#4e6568;--rule:#d3dfd9;--green:#09665e;--base:#f6f8f4;--cream:#fff4db;--rose:#844536;--cool:#305684;font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{background:var(--base);color:var(--ink);overflow-wrap:anywhere}
+header,main,footer{width:min(1184px,93%);margin:auto}header,nav,.tools,.line,.heading,.controls,.editions,.presets,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,.heading,.foot{justify-content:space-between}header{padding:17px 0;border-bottom:1px solid var(--rule);font-size:.91rem}header strong{font-size:1.23rem;letter-spacing:-.045em}header span{color:var(--muted);margin-left:10px}nav{gap:20px}
+a{color:var(--green);text-underline-offset:.19em}a:hover{text-decoration-thickness:2px}
+button,select,input{font:inherit;color:inherit}button,select{font-size:.88rem;font-weight:550;background:white;border:1px solid #adc6bc;border-radius:8px;cursor:pointer;padding:8px 12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d8860c;outline-offset:3px}
+button:hover,select:hover{background:#e8f3ec}button.on,button[aria-pressed=true],.primary{color:white;background:var(--green);border-color:var(--green)}
+.primary:hover,button[aria-pressed=true]:hover{background:#07504b}button:disabled{opacity:.45;cursor:default}
+.heading{margin:30px 0 17px;align-items:flex-end}
+.label{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--green)}
+h1{font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.1;letter-spacing:-.052em;margin:6px 0 9px}h2{font-size:1.34rem;line-height:1.24;letter-spacing:-.029em}
+h3{font-size:1rem;line-height:1.3}.sub,.fine,footer{color:var(--muted)}.fine,footer{font-size:.86rem}.mono,output,.readout,.trackheads,td{font-variant-numeric:tabular-nums}
+.presets{margin-bottom:16px;gap:7px}.presets button{border-radius:24px;padding:7px 14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:17px;padding:20px;margin:15px 0}
+.deck{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:25px;align-items:start}
+.deck>*{min-width:0}video{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;border-radius:10px;background:#172e2c;cursor:pointer}
+.controls{gap:7px;padding-top:11px}.controls button,.controls select{padding:7px 10px}.controls #play{min-width:68px}.controls output{margin-left:auto;font-size:.85rem}
+.editions{border-radius:8px;gap:4px;background:#e6f0eb;padding:3px}.editions button{border:0;padding:6px 11px;background:transparent;color:var(--green)}.editions button[aria-pressed=true]{background:var(--green);color:white}
+.prompt{margin:17px 0 18px}.prompt h2{font-size:clamp(1.34rem,2.3vw,1.89rem);margin-top:7px;min-height:2.5em;letter-spacing:-.036em}.prompt p{margin-top:7px}
+.item{border-top:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}
+.item b{font-size:1rem;line-height:1.23}.dot{display:inline-block;background:var(--color);width:10px;height:10px;margin-right:8px;border-radius:3px}.item .fine{margin-left:18px;line-height:1.32}
+.readout{text-align:right}.readout div{font-size:1.15rem;font-weight:650;line-height:1.2}.readout small{font-size:.8rem;color:var(--muted)}
+#timing{padding-top:17px;border-top:1px solid var(--rule);margin-top:18px}
+#window{font-size:1.08rem;font-weight:630}.tools{gap:7px}.tools a{font-size:.88rem}
+#cursor{position:absolute;top:0;bottom:0;background:#152e30;width:2px;z-index:2;pointer-events:none;box-shadow:0 0 0 1px #ffffffc9}
+#cursor:before{content:'';position:absolute;top:-2px;left:-4px;width:10px;height:10px;border-radius:50%;background:#152e30}
+#plot{position:relative;padding-top:7px;display:grid;gap:6px;user-select:none}#plot input{position:absolute;width:100%;height:100%;margin:0;inset:0;z-index:3;opacity:0;cursor:crosshair;touch-action:none}
+#plot:focus-within{outline:2px solid var(--green);outline-offset:3px}.lane{position:relative;height:28px;border-radius:5px;overflow:hidden;background:#e3e9e6}
+.slice{background:var(--color);position:absolute;height:100%;inset-block:0;opacity:.33;border-right:1px solid white;color:#fff;font-size:.77rem;line-height:28px;text-align:center;overflow:hidden;white-space:nowrap}.slice.alt{opacity:.46}
+.slice.lit{opacity:1}.trackheads{width:114px;display:grid;gap:6px;padding-top:7px;font-size:.85rem;font-weight:620}.trackheads div{line-height:28px}
+.tracks{display:grid;grid-template-columns:114px 1fr;margin:12px 0 4px}.builder{--color:#315e88}.visual{--color:#08645d}.word{--color:#934c33}
+.axis{margin-left:114px;display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+#contextNote{padding-top:9px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.facts p{margin:8px 0}.facts h3{font-size:1.06rem}.facts .brief{border-radius:12px;background:#eef5f0;padding:15px}
+#early{background:var(--cream);color:#604609;border-radius:8px;padding:10px 12px;font-size:.89rem;margin-top:7px}
+#early[hidden]{display:none}#status:empty{display:none}#status{color:var(--rose);padding:8px 0}
+#quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}#quick button{text-align:left;flex:1 1 116px}#quick small{display:block;opacity:.93;font-weight:400}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}summary{cursor:pointer;color:var(--green);font-weight:600}.scroller{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.89rem;text-align:left}td,th{padding:9px 6px;border-bottom:1px solid var(--rule)}td a{white-space:nowrap}
+footer{padding:7px 0 34px}footer a{display:inline-block;margin:0 12px 6px 0}
+@media(max-width:880px){.deck{grid-template-columns:1fr;gap:20px}.prompt h2{min-height:0}.heading{margin-top:21px}main{width:min(710px,94%)}.card{padding:15px}.facts{grid-template-columns:1fr}.item{padding:10px 0}}
+@media(max-width:560px){.heading .fine{display:none}.item .fine{font-size:.8rem}.sub{font-size:.93rem}.card{padding:12px}.controls{gap:5px}.controls button,.controls select{padding:7px 9px}.controls #play{min-width:56px}.controls output{margin-left:0}.presets{gap:5px}.presets button{font-size:.8rem;padding:6px 10px}.line{gap:6px}.trackheads{width:83px;font-size:.75rem}.tracks{grid-template-columns:83px 1fr}.axis{margin-left:83px}.trackheads .dot{margin-right:5px;width:8px;height:8px}.fine{font-size:.82rem}.item b{font-size:.91rem}nav{gap:13px}.editions button{padding:6px 10px}.readout div{font-size:1rem}#timing .tools button{padding:6px 9px}.editions{margin-left:auto}}
+.editions{gap:5px}.editions button{padding:7px 10px}.evidence{display:flex;gap:11px 20px;flex-wrap:wrap;margin-top:14px;font-size:.91rem}.facts a{font-weight:550}.facts .brief p{line-height:1.53}.callout{margin:17px 0 6px;font-size:.97rem}.brief h3{line-height:1.3}.guide{font-weight:570}header nav{row-gap:8px}h1{max-width:30ch}#early{font-size:.86rem}#film{aspect-ratio:4/3}.line{row-gap:8px}@media(max-width:500px){.editions button{padding:7px}.editions{gap:4px}header span{display:none}.brief h3{font-size:1rem}.facts{gap:12px}}
+
+#film{background:#123336} .prompt .fine{min-height:2.9em}
+.editions{max-width:100%;flex-wrap:wrap;gap:3px}
+.editions button{white-space:nowrap;padding:7px 10px}
+header strong{display:inline-block}header nav a,footer a{min-height:24px;display:inline-flex;align-items:center}
+#early{line-height:1.4}
+#short{scroll-margin-top:16px}
+@media(max-width:560px){
+ .editions{margin-left:0;justify-content:space-between}.editions button{font-size:.83rem;padding:8px 9px}
+ .prompt .fine{min-height:0}.line{row-gap:11px}
+}
+@media(max-width:380px){
+ .four .editions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .controls output{font-size:.78rem}.controls #play{min-width:48px}
+ .controls button,.controls select{padding:7px}
+}
+</style></head>
+<body>
+<header><div><strong>LegoSim</strong><span>Visual guidance</span></div>
+<nav aria-label="Report navigation"><a href="../../index.html">Reports</a><a id="detail" href="../../watch/index.html#p0008/raw/2561">Full booklet</a><a href="#short">Brief prompts</a></nav></header>
+<main class="three">
+<div class="heading"><div><div class="label">Happy Plants &middot; Booklet 1 &middot; Step 4 &middot; Placements 8 and 9</div>
+<h1>Turn the model and fit both pieces</h1><p class="sub">Watch 30.3 seconds of the simulated build. Pause at any frame to compare the original and revised guides with the raw view.</p></div></div>
+<div class="presets" id="presets" aria-label="Review moments"></div>
+<section class="card" aria-label="Recording and guidance">
+<div class="deck">
+<div><video id="film" muted playsinline preload="metadata" tabindex="0" aria-label="Simulated assembly from the builder’s view"></video>
+<div class="controls"><button id="play" class="primary">Play</button><button id="back" aria-label="Previous frame">&minus;1</button><button id="next" aria-label="Next frame">+1</button>
+<select aria-label="Playback speed" id="rate"><option value="1">1&times;</option><option value=".5">0.5&times;</option><option value=".25">0.25&times;</option></select>
+<output id="frame">Frame 2561</output></div>
+<div id="status" role="status" aria-live="polite"></div></div>
+<div>
+<div class="line"><div class="label" id="part"></div><div class="editions" aria-label="Video edition"><button data-mode="raw">Raw</button><button data-mode="prior">Original</button><button data-mode="new">Revised</button></div></div>
+<div class="prompt"><div id="top" class="label"></div><h2 id="words">Loading the selected moment…</h2><p class="fine" id="basis"></p></div>
+<div id="readings"></div><div id="early" hidden></div>
+</div></div>
+<div id="timing"><div class="line"><div><span id="window"></span><div class="fine" id="range"></div></div>
+<div class="tools"><button id="again" class="primary">Replay with context</button><button id="zoom">All 909 frames</button></div></div>
+<div class="tracks"><div class="trackheads"><div class="builder"><i class="dot"></i>Builder</div><div class="visual"><i class="dot"></i>Mark</div><div class="word"><i class="dot"></i>Words</div></div>
+<div id="plot"><div class="lane builder"></div><div class="lane visual"></div><div class="lane word"></div><div id="cursor"></div>
+<input type="range" id="scrub" min="2397" max="3305" step="1" aria-label="Seek by source frame"></div></div>
+<div class="axis"><span id="first"></span><span id="mid"></span><span id="last"></span></div>
+<p class="fine" id="contextNote"></p></div></section>
+<section class="card" id="short"><div class="label">Development comparison &middot; 909 frames</div>
+<h2>What changed in Step 4?</h2>
+<p class="sub">The revised guide follows the model as it turns, identifies a piece resting on the next brick and outlines where the studs fit when the hand covers them.</p>
+<div class="facts"><article class="brief"><h3><a href="#new/2561">Turning the model over</a></h3>
+<p>The printed symbol shows the model upside down. An outline stays on the build until its movement reveals the direction. The violet arc appears for ten frames. The number shows the remaining angle.</p>
+<p class="fine">The arc compares orientations. The recording does not tell us which hand controls the turn.</p></article>
+<article class="brief"><h3><a href="#new/2796">Choosing a position</a></h3>
+<p>Dashed outlines mark both compatible positions for two frames. The guide switches to one footprint as the brick approaches a unique alignment. Use the frame buttons or 0.25&times; speed to catch this transition.</p>
+<p class="fine">The two positions fit the printed geometry. The marks cannot establish the builder&rsquo;s intended choice.</p></article>
+<article class="brief"><h3><a href="#new/2962">Finding the lower brick</a></h3>
+<p>The upper piece rests on the matching one even when both look exposed. The guide follows the upper piece into the hand. It returns to the required brick as the upper piece is put down.</p>
+<p class="fine">The outline locates the piece. None of the sampled grips had a clear approach and lift.</p></article>
+<article class="brief"><h3><a href="#new/3237">Pressing into covered sockets</a></h3>
+<p>After the flip, the studs face into the model. A dashed teal outline marks the covered position. No exposed point on the moving piece could support a press arrow.</p>
+<p class="fine">All four outline edges passed the contrast check after video compression in each of the 66 press frames.</p></article></div>
+<h3 class="callout">Two revised instructions last less than 0.3 seconds</h3>
+<p class="sub">The first spans seven frames. The second starts near the end of this excerpt. Select a prompt to replay it with the surrounding action.</p><div id="quick"></div>
+<p class="fine" id="counts"></p>
+<details id="all"><summary>All revised instructions in order</summary><div class="scroller"><table><thead><tr><th>Frames</th><th>Seconds</th><th>Instruction</th></tr></thead><tbody id="body"></tbody></table></div></details>
+<details><summary>How the timeline works</summary><p>The first track uses the recorded action clock. The other two show the selected edition&rsquo;s mark and external instruction. Raw uses the revised tracks for reference, with the footage left clean. A frame can show a drawing because the target is out of view. That alone does not imply the builder read it.</p><p>After the second attachment, the check refers to the piece just fitted. The planner has already opened Step 5. A refused pickup at frame 3053 used no time, so it has no extra frame or warning.</p><p>The player reads finished records. The revised guide used information available through each displayed frame. It started with the previous verified mark and the installed parts. Its earlier internal history was unavailable. The guide carried its new history across frame 2911.</p></details>
+<details><summary>What the checks establish</summary><p>Both clips retain their original fitted footage and 30 fps clock. Each displayed mark was compared with its expected projection after decoding. All 909 primary marks, 147 individual footprints, five movement arrows and ten angle marks passed. The earlier visual guide is preserved for comparison.</p><p>The contrast check measures whether the mark survived compression. It cannot establish grip clearance or how long a person needs to read the instruction. This comparison uses one development sequence and contributes no held-out benchmark result.</p></details>
+<details><summary>What the dashed outline means</summary>
+<p>The teal outline follows the receiving surface even when a hand hides it. The press check compared each projected side with the decoded video. Repeating the check with one side erased showed why checking the whole outline alone could miss a gap.</p>
+<p>A visible piece can still be hard to grasp. At frame 2962, all 114 sampled grips that passed the initial fingertip check ran into another piece in a simplified hand model. These sampled paths cannot rule out other grips.</p></details>
+</section></main>
+<footer><a href="../../index.html">All reports</a><a href="../first/index.html#new/647">Compare placements 2–4</a><a href="../../watch/index.html#p0008/raw/2561">Booklet 1 player</a></footer>
+<script src="records.js"></script><script src="player.js"></script></body></html>

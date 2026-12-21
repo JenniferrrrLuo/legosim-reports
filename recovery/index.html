@@ -1,0 +1,428 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="Search 43 saved stops and pauses across two simulated plants and inspect the footage for the 19 yellow cases."><meta name="theme-color" content="#f6f7f1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><title>Recovery history · LegoSim</title><link rel="stylesheet" href="../site.css"><style>
+body{max-width:1240px}#interventions{margin-top:24px}.intro h1{max-width:19ch}section h2+p,section p+p,.links,.counts{margin-top:12px}
+section h2+p,section>p,.counts p{max-width:90ch}.reasons{margin-top:14px;display:grid;gap:10px}.reasons>div{display:grid;grid-template-columns:minmax(11em,1fr) minmax(40px,1fr) 2ch;align-items:center;gap:9px;font-size:.9rem}.reasons b{text-align:right}
+.meter,.meter i{height:9px;border-radius:7px;display:block}.meter{background:#e9f0eb}.meter i{background:var(--pine)}
+.highlights{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.highlights a{font-size:.86rem;text-decoration:none;padding:7px 11px;background:#e4eee6;border-radius:7px}.highlights a:hover{background:#d5e8dd}
+#filters{display:grid;grid-template-columns:minmax(170px,1.5fr) minmax(120px,.75fr) 1.23fr 1.35fr auto;gap:10px;align-items:end;margin:19px 0 10px}
+#filters label{display:grid;gap:5px;font-size:.82rem;font-weight:650;color:#37534d;min-width:0}
+#filters :is(input,select,button){width:100%;height:44px;font-size:.94rem;color:var(--ink);font-weight:400;text-overflow:ellipsis;padding:9px}
+#filters button{font-weight:650;color:var(--pine);padding-inline:15px}.tally{font-size:.89rem;margin:12px 0}.tally button{font-size:.86rem;min-height:32px;padding:6px 9px}
+.entries{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:13px}
+.entry,.listhead{display:grid;grid-template-columns:66px minmax(0,1fr) 174px 136px;gap:14px;align-items:start;padding:11px 16px}
+.entry{border-top:1px solid #dce5de;scroll-margin-top:15px}.entry:target{background:#fffae8;box-shadow:inset 4px 0 #cf8613}
+.listhead{background:#e1ece5;font-size:.83rem;color:#3c554e;font-weight:655}
+.num,.place{font-size:.92rem;font-variant-numeric:tabular-nums}.num a{font-weight:750;text-decoration:none}.num span,.place small,summary small{display:block;color:var(--muted);font-size:.81rem;font-weight:430}
+.num span{font-size:.76rem}.entry summary{display:flex;align-items:baseline;gap:10px;padding:0;list-style:none;font-weight:600;line-height:1.42}.entry summary::-webkit-details-marker{display:none}.entry summary:before{content:'+';color:#216758;font-size:1.05rem;font-weight:600;min-width:12px}
+.entry summary:hover strong{text-decoration:underline;text-underline-offset:3px}.entry details[open] summary:before{content:'−'}.entry summary strong{font-weight:630}.entry details{min-width:0}
+.sub{font-size:.91rem;margin:12px 0 7px 20px;padding:14px;background:#f1f5ef;border-radius:10px}.sub p+p{margin-top:4px}.sub dl{display:grid;gap:7px;margin:12px 0;padding:12px 0;border-block:1px solid var(--line)}.sub dl div{display:grid;grid-template-columns:minmax(132px,35%) 1fr;gap:8px}.sub .links{font-size:.84rem}
+.state{font-size:.82rem;line-height:1.36;justify-self:start;background:#eef0ec;color:#455451;padding:5px 9px;border-radius:7px;font-weight:670}
+.ok .state{background:#d9f2e3;color:#00563b}.wait .state{background:#fff1cc;color:#81500c}.no .state{background:#fce3d9;color:#883519}.pause .state,.tag.blue{background:#e0edf8;color:#205577}.tag.blue,.tag.amber{margin-bottom:8px}.place{color:var(--muted);font-size:.87rem}#zero{padding:20px}.footnote{margin:18px 0 0;padding:18px 20px;border-radius:13px;background:#e8efe6}.footnote p{margin-top:8px;max-width:92ch}
+@media(max-width:970px){#filters{grid-template-columns:repeat(2,minmax(0,1fr)) auto}#filters label:first-child{grid-column:span 2}#filters label:nth-child(2){grid-column:span 1}#filters label:nth-child(3){grid-row:2;grid-column:1}#filters label:nth-child(4){grid-row:2;grid-column:2}#filters button{grid-row:2;grid-column:3}.entry,.listhead{grid-template-columns:45px minmax(0,1fr) 149px 112px;gap:10px;padding-inline:11px}}
+@media(max-width:730px){.listhead{display:none}.entry{grid-template-columns:45px minmax(0,1fr) auto;gap:8px 10px;padding:12px;align-items:center}.entry:first-of-type{border-top:0}.entry details{grid-row:2;grid-column:1/-1}.entry .sub{margin-left:0}.num{grid-column:1;grid-row:1}.entry .place{grid-column:3;grid-row:1;text-align:right;font-size:.82rem}.entry .state{grid-column:2;grid-row:1;font-size:.79rem}.entry summary strong{font-size:.98rem}.sub dl div{display:block}.sub dt{font-size:.81rem}.tally{gap:6px}
+#filters{grid-template-columns:1fr 1fr;gap:9px}#filters :is(input,select,button){font-size:1rem}#filters label:nth-child(2){grid-row:2;grid-column:1}#filters label:nth-child(3){grid-row:2;grid-column:2}#filters label:nth-child(4){grid-row:3;grid-column:1}#filters button{grid-row:3;grid-column:2}}
+@media(max-width:370px){.entry .state{padding:4px 6px}.entry{gap:6px}.reasons>div{grid-template-columns:1fr 44px 2ch}.entry .place{max-width:90px}}
+</style></head><body id="top"><header><a href="../index.html" class="brand"><svg viewBox="0 0 35 38" aria-hidden="true"><path fill="#166556" d="M17 20C16 9 19 2 33 2Q34 17 19 18V23H16V18C5 19 2 13 2 6Q16 5 17 20Z"/><rect x="5" y="22" width="25" height="13" rx="3" fill="#f4ba30"/><path fill="#cc8310" d="M5 29h25v3q0 3-3 3H8q-3 0-3-3Z"/><rect x="8" y="19" width="7" height="4" rx="1.5" fill="#f4ba30"/><rect x="20" y="19" width="7" height="4" rx="1.5" fill="#f4ba30"/></svg>LegoSim <span>Research reports</span></a><nav><a href="../index.html#reports">Reports</a><a href="../watch/index.html#e0001/raw/1">Watch</a><a href="../chapters/index.html">43 steps</a><a href="../compare/step4/index.html#new/2397">Compare</a><a href="../report/index.html#overview">Methods</a></nav></header><main><div class="intro"><p class="k">Happy Plants · Recovery history</p>
+<h1>Where the builder stopped</h1>
+<p>The builder made the first 32 placements unaided. Then the builder searched the same area for over two minutes without placing another piece. A change to the search restarted the action. A second stop followed on the very same placement.</p>
+<div class="jump"><a href="#cases" class="btn">Review all 43 cases</a><a href="../watch/index.html#p0033/raw/18587">Watch the first stop</a><a href="#interventions">Intervention history</a><a href="#plants">Both plants</a></div></div>
+<div class="stats"><div><b>42</b><span>Historical restarts</span></div><div><b>39</b><span>Stalls among them</span></div><div><b>1</b><span>Interruption</span></div><div><b>2</b><span>Planned pauses</span></div></div>
+<section id="interventions"><p class="k">Intervention history</p><h2>Restarts and recoveries answer different questions</h2>
+<p>A restart tells us where the assisted recording continued. A recovery test asks whether a builder could progress from a comparable starting state without that intervention. The extra case is the stop after placement 181, where the original series ended. It brings the review to 43 cases.</p>
+<div class="grid"><div class="card"><h3>What stopped the builder?</h3>
+<p>These four reasons account for all 39 stalls.</p>
+<div class="reasons"><div><span>Placement refused</span><span class="meter" aria-hidden="true"><i style="width:100.000%"></i></span><b>17</b></div><div><span>No next action</span><span class="meter" aria-hidden="true"><i style="width:94.118%"></i></span><b>16</b></div><div><span>Search or reading loop</span><span class="meter" aria-hidden="true"><i style="width:23.529%"></i></span><b>4</b></div><div><span>Motion refused</span><span class="meter" aria-hidden="true"><i style="width:11.765%"></i></span><b>2</b></div></div></div>
+<div class="card"><h3>What changed on restart?</h3>
+<p>The 42 responses included 22 presets for particular situations, seven fixed points along a route and three piece-specific adjustments. Eight used more general candidate rules. The remaining two concerned storage and error handling.</p>
+<p>Those 42 responses describe the historical strategies. A rule that worked once still needs testing under different conditions.</p></div></div>
+<details class="counts"><summary>What counts as a failed request?</summary>
+<p>Across both plants, 4,324 requests produced motion and 777 used no time. The latter included 262 infeasible requests, 175 refusals and 340 unresolved requests. Several could share the same video frame. The number of failed requests is much larger than the number of stops.</p>
+<div class="scroll"><table><thead><tr><th>Simulation interval</th><th>Requests</th><th>With motion</th><th>Zero time</th></tr></thead><tbody>
+<tr><th>Through placement 181</th><td>4,482</td><td>3,789</td><td>693</td></tr>
+<tr><th>Assisted continuation</th><td>619</td><td>535</td><td>84</td></tr>
+<tr><th>Both plants</th><td>5,101</td><td>4,324</td><td>777</td></tr>
+</tbody></table></div></details></section>
+<section id="cases"><p class="k">Saved-state comparison</p><h2>43 cases across two booklets</h2>
+<p>Two automatic recoveries completed the tested action. Two deferrals left work outstanding. Two attempts still failed. Another 35 lack comparable evidence. The two planned pauses are excluded from the failure count.</p>
+<div class="highlights"><a href="#case-010">10 · New grip</a><a href="#case-011">11 · Clear the page</a><a href="#case-018">18 · Defer a press</a><a href="#case-019">19 · Loaded grip</a><a href="#case-043">43 · Final stop</a></div>
+<p class="small muted">Select a title to see the intervention and replay evidence. The step belongs to the interval on screen. Its final placement may differ from the action that stalled. Yellow timestamps open the original footage at the last frame before the restart. Blue has a simulation record only.</p>
+<form id="filters" hidden>
+<label>Find a case<input id="term" type="search" placeholder="Case, frame or keyword" autocomplete="off" spellcheck="false"></label>
+<label>Plant<select id="plant"><option value="">Both plants</option><option value="Yellow">Yellow (19)</option><option value="Blue">Blue (24)</option></select></label>
+<label>Result<select id="status"><option value="">All results</option><option value="Unverified">Unverified (35)</option><option value="Planned pause">Planned pause (2)</option><option value="Automatic recovery">Automatic recovery (2)</option><option value="Deferred">Deferred (2)</option><option value="Still failing">Still failing (2)</option></select></label>
+<label>Reason<select id="family"><option value="">All reasons</option><option value="Search or reading loop">Search or reading loop (4)</option><option value="Planned pause">Planned pause (2)</option><option value="No next action">No next action (16)</option><option value="Placement refused">Placement refused (17)</option><option value="Motion refused">Motion refused (2)</option><option value="Interruption">Interruption (1)</option><option value="After placement 181">After placement 181 (1)</option></select></label>
+<button type="reset">Clear</button></form>
+<div class="line tally"><b id="total" role="status" aria-live="polite">43 of 43 cases</b><button type="button" id="expand" hidden>Expand visible cases</button></div>
+<div class="entries"><div class="listhead" aria-hidden="true"><span>Case</span><span>Stop and progress</span><span>Result</span><span>Source time</span></div>
+<article class="entry open" id="case-001" data-plant="Yellow" data-status="Unverified" data-family="Search or reading loop">
+    <div class="num"><a href="#case-001" aria-label="Link to case 1">01</a><span>Yellow</span></div>
+    <details><summary><span><strong>The search kept returning to the same area</strong><small>Search or reading loop · 32 placed · Step 11</small></span></summary>
+    <div class="sub"><p><b>Candidate general rule.</b> The response called for looking beyond the area already checked.</p>
+    <dl><div><dt>First request after restart</dt><dd>Search the loose pieces</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div><div><dt>Start of the measured loop</dt><dd><a href="../watch/index.html#p0033/raw/14317">07:57.200</a> · 4,270 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>This was the first outside intervention. Its restart led to another stall at the same placement count.</p><div class="links"><a href="../watch/index.html#p0033/raw/18587">Raw at stop</a><a href="../watch/index.html#p0033/guided/18587">Guided at stop</a><a href="../watch/index.html#p0033/raw/18588">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#p0033/raw/18587">10:19.533</a><small>Frame 18,587</small></div></article><article class="entry open" id="case-002" data-plant="Yellow" data-status="Unverified" data-family="Search or reading loop">
+    <div class="num"><a href="#case-002" aria-label="Link to case 2">02</a><span>Yellow</span></div>
+    <details><summary><span><strong>The second search made no physical progress</strong><small>Search or reading loop · 32 placed · Step 11</small></span></summary>
+    <div class="sub"><p><b>Candidate general rule.</b> The strategy was to move an empty hand aside and expose the pile.</p>
+    <dl><div><dt>First request after restart</dt><dd>Compare the shape</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div><div><dt>Start of the measured loop</dt><dd><a href="../watch/index.html#p0033/raw/18620">10:20.633</a> · 4,269 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>This is a second stop in the same clip. Placement 33 finished only after this restart.</p><div class="links"><a href="../watch/index.html#p0033/raw/22889">Raw at stop</a><a href="../watch/index.html#p0033/guided/22889">Guided at stop</a><a href="../watch/index.html#p0033/raw/22890">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#p0033/raw/22889">12:42.933</a><small>Frame 22,889</small></div></article><article class="entry pause" id="case-003" data-plant="Yellow" data-status="Planned pause" data-family="Planned pause">
+    <div class="num"><a href="#case-003" aria-label="Link to case 3">03</a><span>Yellow</span></div>
+    <details><summary><span><strong>A planned pause to reduce storage</strong><small>Planned pause · 33 placed · Step 12</small></span></summary>
+    <div class="sub"><p><b>Storage change.</b> The history was saved in a smaller lossless form.</p>
+    <dl><div><dt>First request after restart</dt><dd>Read the booklet</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>The pause was deliberate and falls outside the failure count.</p><div class="links"><a href="../watch/index.html#p0034/raw/23577">Raw at stop</a><a href="../watch/index.html#p0034/guided/23577">Guided at stop</a><a href="../watch/index.html#p0034/raw/23578">First action after restart</a></div></div></details>
+    <div class="state">Planned pause</div>
+    <div class="place"><a href="../watch/index.html#p0034/raw/23577">13:05.867</a><small>Frame 23,577</small></div></article><article class="entry pause" id="case-004" data-plant="Yellow" data-status="Planned pause" data-family="Planned pause">
+    <div class="num"><a href="#case-004" aria-label="Link to case 4">04</a><span>Yellow</span></div>
+    <details><summary><span><strong>A planned review after a refused join</strong><small>Planned pause · 40 placed · Step 15</small></span></summary>
+    <div class="sub"><p><b>Candidate general rule.</b> The intervention called for another check of the mounting point.</p>
+    <dl><div><dt>First request after restart</dt><dd>Check the connection</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>The review followed a refusal. The pause itself was deliberate and falls outside the failure count.</p><div class="links"><a href="../watch/index.html#p0040/raw/26822">Raw at stop</a><a href="../watch/index.html#p0040/guided/26822">Guided at stop</a><a href="../watch/index.html#p0041/raw/26823">First action after restart</a></div></div></details>
+    <div class="state">Planned pause</div>
+    <div class="place"><a href="../watch/index.html#p0040/raw/26822">14:54.033</a><small>Frame 26,822</small></div></article><article class="entry open" id="case-005" data-plant="Yellow" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-005" aria-label="Link to case 5">05</a><span>Yellow</span></div>
+    <details><summary><span><strong>The builder could not find the mounting surface</strong><small>No next action · 47 placed · Step 18</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The search focused on a raised piece with a visible support surface.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the receiving section</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>In a later test, optional review from the stop joined the two sections and added four connections. A separate earlier start turned the page first.</p><div class="links"><a href="../watch/index.html#e0006/raw/30085">Raw at stop</a><a href="../watch/index.html#e0006/guided/30085">Guided at stop</a><a href="../watch/index.html#e0006/raw/30086">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#e0006/raw/30085">16:42.800</a><small>Frame 30,085</small></div></article><article class="entry open" id="case-006" data-plant="Yellow" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-006" aria-label="Link to case 6">06</a><span>Yellow</span></div>
+    <details><summary><span><strong>The earlier mounting point was hard to locate</strong><small>No next action · 56 placed · Step 23</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention checked both sides of the earlier mounting point.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the receiving section</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Optional review from the saved stop joined the sections and added six connections. Reproducing the full approach remains a separate check.</p><div class="links"><a href="../watch/index.html#e0007/raw/34570">Raw at stop</a><a href="../watch/index.html#e0007/guided/34570">Guided at stop</a><a href="../watch/index.html#e0007/raw/34571">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#e0007/raw/34570">19:12.300</a><small>Frame 34,570</small></div></article><article class="entry open" id="case-007" data-plant="Yellow" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-007" aria-label="Link to case 7">07</a><span>Yellow</span></div>
+    <details><summary><span><strong>The search for the receiving section stalled</strong><small>No next action · 75 placed · Step 35</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> A second inspection began from the last sighting.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the receiving section</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Optional review from the saved stop added six connections. It started with the earlier observations already available.</p><div class="links"><a href="../watch/index.html#e0009/raw/44302">Raw at stop</a><a href="../watch/index.html#e0009/guided/44302">Guided at stop</a><a href="../watch/index.html#e0009/raw/44303">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#e0009/raw/44302">24:36.700</a><small>Frame 44,302</small></div></article><article class="entry open" id="case-008" data-plant="Yellow" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-008" aria-label="Link to case 8">08</a><span>Yellow</span></div>
+    <details><summary><span><strong>The overhang would have crossed the tabletop</strong><small>Placement refused · 78 placed · Step 37</small></span></summary>
+    <div class="sub"><p><b>Fixed route point.</b> The intervention checked the brace again before lifting the model.</p>
+    <dl><div><dt>First request after restart</dt><dd>Check the base again</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd><a href="../watch/index.html#p0079/raw/45895">25:29.800</a> · 835 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p><div class="links"><a href="../watch/index.html#p0079/raw/46730">Raw at stop</a><a href="../watch/index.html#p0079/guided/46730">Guided at stop</a><a href="../watch/index.html#p0079/raw/46731">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#p0079/raw/46730">25:57.633</a><small>Frame 46,730</small></div></article><article class="entry open" id="case-009" data-plant="Yellow" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-009" aria-label="Link to case 9">09</a><span>Yellow</span></div>
+    <details><summary><span><strong>The builder could not locate both sections</strong><small>No next action · 80 placed · Step 37</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The search used the most recent set-down to look for both units.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the subassembly</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A later review issued no action here. Reproducing earlier choices with extra drawing information did not establish a successful physical join.</p><div class="links"><a href="../watch/index.html#e0011/raw/47963">Raw at stop</a><a href="../watch/index.html#e0011/guided/47963">Guided at stop</a><a href="../watch/index.html#e0011/raw/47964">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#e0011/raw/47963">26:38.733</a><small>Frame 47,963</small></div></article><article class="entry ok" id="case-010" data-plant="Yellow" data-status="Automatic recovery" data-family="Placement refused">
+    <div class="num"><a href="#case-010" aria-label="Link to case 10">10</a><span>Yellow</span></div>
+    <details><summary><span><strong>The proposed wrist path dipped below the table</strong><small>Placement refused · 80 placed · Step 38</small></span></summary>
+    <div class="sub"><p><b>Candidate general rule.</b> The intervention tested a grip on the underside rim of the inverted part.</p>
+    <dl><div><dt>First request after restart</dt><dd>Return a different piece</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd><a href="../watch/index.html#p0081/raw/48883">27:09.400</a> · 3,821 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>The replay changed grip and placed the piece in eight decisions over 435 frames. The rejected wrist motion produced no video frame. Hand contact still needs review.</p><div class="links"><a href="../watch/index.html#p0081/raw/52704">Raw at stop</a><a href="../watch/index.html#p0081/guided/52704">Guided at stop</a><a href="../watch/index.html#p0081/raw/52705">First action after restart</a></div></div></details>
+    <div class="state">Automatic recovery</div>
+    <div class="place"><a href="../watch/index.html#p0081/raw/52704">29:16.767</a><small>Frame 52,704</small></div></article><article class="entry ok" id="case-011" data-plant="Yellow" data-status="Automatic recovery" data-family="Search or reading loop">
+    <div class="num"><a href="#case-011" aria-label="Link to case 11">11</a><span>Yellow</span></div>
+    <details><summary><span><strong>Repeated booklet checks made no progress</strong><small>Search or reading loop · 82 placed · Step 38</small></span></summary>
+    <div class="sub"><p><b>Fixed route point.</b> The hand holding the piece moved clear of the drawing.</p>
+    <dl><div><dt>First request after restart</dt><dd>Clear the view of the page</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Start of the measured loop</dt><dd><a href="../watch/index.html#p0083/raw/53532">29:44.367</a> · 4,260 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>The replay moved the brick, reread the drawing and made four connections in 674 frames. Loose pieces could finish in different positions.</p><div class="links"><a href="../watch/index.html#p0083/raw/57792">Raw at stop</a><a href="../watch/index.html#p0083/guided/57792">Guided at stop</a><a href="../watch/index.html#p0083/raw/57793">First action after restart</a></div></div></details>
+    <div class="state">Automatic recovery</div>
+    <div class="place"><a href="../watch/index.html#p0083/raw/57792">32:06.367</a><small>Frame 57,792</small></div></article><article class="entry open" id="case-012" data-plant="Yellow" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-012" aria-label="Link to case 12">12</a><span>Yellow</span></div>
+    <details><summary><span><strong>The raised mount was hard to recognize</strong><small>No next action · 83 placed · Step 38</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The builder checked the shared mounting point from several views.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the subassembly</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Optional review from this stop joined the sections and added two connections. An earlier start turned the page before reaching this decision.</p><div class="links"><a href="../watch/index.html#e0012/raw/58171">Raw at stop</a><a href="../watch/index.html#e0012/guided/58171">Guided at stop</a><a href="../watch/index.html#e0012/raw/58172">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#e0012/raw/58171">32:19.000</a><small>Frame 58,171</small></div></article><article class="entry open" id="case-013" data-plant="Yellow" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-013" aria-label="Link to case 13">13</a><span>Yellow</span></div>
+    <details><summary><span><strong>The model would have crossed the table on release</strong><small>Placement refused · 83 placed · Step 39</small></span></summary>
+    <div class="sub"><p><b>Fixed route point.</b> The intervention lifted the stem to clear the underside connections.</p>
+    <dl><div><dt>First request after restart</dt><dd>Read the booklet</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd><a href="../watch/index.html#p0084/raw/58941">32:44.667</a> · 2,202 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p><div class="links"><a href="../watch/index.html#p0084/raw/61143">Raw at stop</a><a href="../watch/index.html#p0084/guided/61143">Guided at stop</a><a href="../watch/index.html#p0084/raw/61144">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#p0084/raw/61143">33:58.067</a><small>Frame 61,143</small></div></article><article class="entry wait" id="case-014" data-plant="Yellow" data-status="Deferred" data-family="Search or reading loop">
+    <div class="num"><a href="#case-014" aria-label="Link to case 14">14</a><span>Yellow</span></div>
+    <details><summary><span><strong>A held piece blocked the drawing</strong><small>Search or reading loop · 89 placed · Step 40</small></span></summary>
+    <div class="sub"><p><b>Candidate general rule.</b> The builder put the piece down to read the drawing again.</p>
+    <dl><div><dt>First request after restart</dt><dd>Release to read</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Start of the measured loop</dt><dd><a href="../watch/index.html#p0090/raw/63351">35:11.667</a> · 4,285 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>The replay put the leaf down and withheld work that depended on it. Another trial changed the support strategy and progressed further. The original comparison still records a deferral.</p><div class="links"><a href="../watch/index.html#p0090/raw/67636">Raw at stop</a><a href="../watch/index.html#p0090/guided/67636">Guided at stop</a><a href="../watch/index.html#p0090/raw/67637">First action after restart</a></div></div></details>
+    <div class="state">Deferred</div>
+    <div class="place"><a href="../watch/index.html#p0090/raw/67636">37:34.500</a><small>Frame 67,636</small></div></article><article class="entry open" id="case-015" data-plant="Yellow" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-015" aria-label="Link to case 15">15</a><span>Yellow</span></div>
+    <details><summary><span><strong>The piece made no connection at the intended position</strong><small>Placement refused · 90 placed · Step 40</small></span></summary>
+    <div class="sub"><p><b>Candidate general rule.</b> The intervention located the base again after lifting and replacing it.</p>
+    <dl><div><dt>First request after restart</dt><dd>Read the booklet</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd><a href="../watch/index.html#p0091/raw/68259">37:55.267</a> · 2,755 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Additional information from the drawing allowed the replay to form two connections. Releasing the brace then failed the path check.</p><div class="links"><a href="../watch/index.html#p0091/raw/71014">Raw at stop</a><a href="../watch/index.html#p0091/guided/71014">Guided at stop</a><a href="../watch/index.html#p0091/raw/71015">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#p0091/raw/71014">39:27.100</a><small>Frame 71,014</small></div></article><article class="entry open" id="case-016" data-plant="Yellow" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-016" aria-label="Link to case 16">16</a><span>Yellow</span></div>
+    <details><summary><span><strong>A raised mount could not be located</strong><small>No next action · 91 placed · Step 40</small></span></summary>
+    <div class="sub"><p><b>Piece-specific adjustment.</b> The builder consulted the drawing and looked again for the raised mount.</p>
+    <dl><div><dt>First request after restart</dt><dd>Read the booklet</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A later test looked three times and still refused the attachment.</p><div class="links"><a href="../watch/index.html#e0013/raw/71504">Raw at stop</a><a href="../watch/index.html#e0013/guided/71504">Guided at stop</a><a href="../watch/index.html#e0013/raw/71505">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#e0013/raw/71504">39:43.433</a><small>Frame 71,504</small></div></article><article class="entry open" id="case-017" data-plant="Yellow" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-017" aria-label="Link to case 17">17</a><span>Yellow</span></div>
+    <details><summary><span><strong>A stem failed to connect at the intended position</strong><small>Placement refused · 91 placed · Step 41</small></span></summary>
+    <div class="sub"><p><b>Piece-specific adjustment.</b> The intervention checked a shared feature on two stems.</p>
+    <dl><div><dt>First request after restart</dt><dd>Read the booklet</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd><a href="../watch/index.html#p0092/raw/72427">40:14.200</a> · 319 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p><div class="links"><a href="../watch/index.html#p0092/raw/72746">Raw at stop</a><a href="../watch/index.html#p0092/guided/72746">Guided at stop</a><a href="../watch/index.html#p0092/raw/72747">First action after restart</a></div></div></details>
+    <div class="state">Unverified</div>
+    <div class="place"><a href="../watch/index.html#p0092/raw/72746">40:24.833</a><small>Frame 72,746</small></div></article><article class="entry wait" id="case-018" data-plant="Yellow" data-status="Deferred" data-family="Placement refused">
+    <div class="num"><a href="#case-018" aria-label="Link to case 18">18</a><span>Yellow</span></div>
+    <details><summary><span><strong>No sampled insertion path cleared the fork</strong><small>Placement refused · 94 placed · Step 42</small></span></summary>
+    <div class="sub"><p><b>Piece-specific adjustment.</b> The builder checked the space under the fork again.</p>
+    <dl><div><dt>First request after restart</dt><dd>Read the booklet</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd><a href="../watch/index.html#p0095/raw/74305">41:16.800</a> · 572 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Starting after 94 placements, the replay returned the loose piece. The next operation depended on that piece, so there was no independent task ready.</p><div class="links"><a href="../watch/index.html#p0095/raw/74877">Raw at stop</a><a href="../watch/index.html#p0095/guided/74877">Guided at stop</a><a href="../watch/index.html#p0095/raw/74878">First action after restart</a></div></div></details>
+    <div class="state">Deferred</div>
+    <div class="place"><a href="../watch/index.html#p0095/raw/74877">41:35.867</a><small>Frame 74,877</small></div></article><article class="entry no" id="case-019" data-plant="Yellow" data-status="Still failing" data-family="No next action">
+    <div class="num"><a href="#case-019" aria-label="Link to case 19">19</a><span>Yellow</span></div>
+    <details><summary><span><strong>The builder needed to turn the page while holding the model</strong><small>No next action · 95 placed · Step 42</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The restart kept the in-hand check and revisited the fork.</p>
+    <dl><div><dt>First request after restart</dt><dd>Set down the model</dd></div><div><dt>At the stop</dt><dd>Left hand holding the model</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Placement 95 had already succeeded. The replay refused to set the model down, kept it in the left hand and advanced no time. Both saved starts already had an invalid grip. The original assisted restart took a different path.</p><div class="links"><a href="../watch/index.html#p0095/raw/75190">Raw at stop</a><a href="../watch/index.html#p0095/guided/75190">Guided at stop</a><a href="../watch/index.html#e0015/raw/75191">First action after restart</a></div></div></details>
+    <div class="state">Still failing</div>
+    <div class="place"><a href="../watch/index.html#p0095/raw/75190">41:46.300</a><small>Frame 75,190</small></div></article><article class="entry open" id="case-020" data-plant="Blue" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-020" aria-label="Link to case 20">20</a><span>Blue</span></div>
+    <details><summary><span><strong>The builder could not locate the subassembly</strong><small>No next action · 101 placed · Step 2</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> After attempts with both hands, the intervention tested a diagonal pinch.</p>
+    <dl><div><dt>First request after restart</dt><dd>Join the sections</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A later review from this stop issued no request. Reproducing an earlier choice with extra drawing information did not test the motion.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 78,854</small></div></article><article class="entry open" id="case-021" data-plant="Blue" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-021" aria-label="Link to case 21">21</a><span>Blue</span></div>
+    <details><summary><span><strong>Similar supports were difficult to distinguish</strong><small>No next action · 111 placed · Step 5</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The search compared the visible pins on the supports.</p>
+    <dl><div><dt>First request after restart</dt><dd>Look over the sections</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A fresh look alone cannot verify recovery. The next legal action must advance the build from a comparable start.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 83,733</small></div></article><article class="entry open" id="case-022" data-plant="Blue" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-022" aria-label="Link to case 22">22</a><span>Blue</span></div>
+    <details><summary><span><strong>The builder could not identify the next section</strong><small>No next action · 111 placed · Step 5</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention moved the assembly sideways to clear the pot before pressing.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the receiving section</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A test with constructed observations covered an earlier choice. It did not establish what the builder would do at this stop.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 84,397</small></div></article><article class="entry open" id="case-023" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-023" aria-label="Link to case 23">23</a><span>Blue</span></div>
+    <details><summary><span><strong>No sampled insertion path cleared the surrounding parts</strong><small>Placement refused · 112 placed · Step 6</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention lifted the model beside the last matching attachment.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the joined section</dd></div><div><dt>At the stop</dt><dd>Left hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 85,078 · 489 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 85,567</small></div></article><article class="entry open" id="case-024" data-plant="Blue" data-status="Unverified" data-family="Motion refused">
+    <div class="num"><a href="#case-024" aria-label="Link to case 24">24</a><span>Blue</span></div>
+    <details><summary><span><strong>The set-down path was blocked</strong><small>Motion refused · 113 placed · Step 7</small></span></summary>
+    <div class="sub"><p><b>Candidate general rule.</b> The search expanded to find a resting area large enough for the model.</p>
+    <dl><div><dt>First request after restart</dt><dd>Set down the model</dd></div><div><dt>At the stop</dt><dd>Right hand holding the model</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A replay needs to complete a safe motion while preserving the existing assembly and inventory.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 85,892</small></div></article><article class="entry open" id="case-025" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-025" aria-label="Link to case 25">25</a><span>Blue</span></div>
+    <details><summary><span><strong>The target position no longer produced a connection</strong><small>Placement refused · 113 placed · Step 7</small></span></summary>
+    <div class="sub"><p><b>Candidate general rule.</b> The incoming piece was aligned with the moved assembly.</p>
+    <dl><div><dt>First request after restart</dt><dd>Return a different piece</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 86,636 · 241 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 86,877</small></div></article><article class="entry open" id="case-026" data-plant="Blue" data-status="Unverified" data-family="Motion refused">
+    <div class="num"><a href="#case-026" aria-label="Link to case 26">26</a><span>Blue</span></div>
+    <details><summary><span><strong>The intended resting area was occupied</strong><small>Motion refused · 116 placed · Step 7</small></span></summary>
+    <div class="sub"><p><b>Fixed route point.</b> The builder inspected more of the desk before replacing the covering piece.</p>
+    <dl><div><dt>First request after restart</dt><dd>Check the available space</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A replay needs to complete a safe motion while preserving the existing assembly and inventory.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 88,156</small></div></article><article class="entry open" id="case-027" data-plant="Blue" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-027" aria-label="Link to case 27">27</a><span>Blue</span></div>
+    <details><summary><span><strong>The central search did not locate the receiver</strong><small>No next action · 121 placed · Step 8</small></span></summary>
+    <div class="sub"><p><b>Fixed route point.</b> The search extended to raised clusters beyond the central area.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the receiving section</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A fresh look alone cannot verify recovery. The next legal action must advance the build from a comparable start.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 90,034</small></div></article><article class="entry open" id="case-028" data-plant="Blue" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-028" aria-label="Link to case 28">28</a><span>Blue</span></div>
+    <details><summary><span><strong>The builder found no clear table space</strong><small>No next action · 123 placed · Step 10</small></span></summary>
+    <div class="sub"><p><b>Fixed route point.</b> The search moved to the outer row.</p>
+    <dl><div><dt>First request after restart</dt><dd>Check the available space</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A fresh look alone cannot verify recovery. The next legal action must advance the build from a comparable start.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 92,144</small></div></article><article class="entry open" id="case-029" data-plant="Blue" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-029" aria-label="Link to case 29">29</a><span>Blue</span></div>
+    <details><summary><span><strong>A shared mount was hard to identify</strong><small>No next action · 133 placed · Step 12</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The search used a visible tile and the piece beside it as landmarks.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the receiving section</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A fresh look alone cannot verify recovery. The next legal action must advance the build from a comparable start.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 96,997</small></div></article><article class="entry open" id="case-030" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-030" aria-label="Link to case 30">30</a><span>Blue</span></div>
+    <details><summary><span><strong>The released model would have crossed the table</strong><small>Placement refused · 145 placed · Step 19</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention moved the empty forearm and gripped the diagonal support.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the joined section</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 102,904 · 672 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 103,576</small></div></article><article class="entry open" id="case-031" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-031" aria-label="Link to case 31">31</a><span>Blue</span></div>
+    <details><summary><span><strong>The tilted model would have crossed the table</strong><small>Placement refused · 146 placed · Step 20</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The incoming plate was aligned to the tilt of the model.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the joined section</dd></div><div><dt>At the stop</dt><dd>Left hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 104,128 · 650 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 104,778</small></div></article><article class="entry open" id="case-032" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-032" aria-label="Link to case 32">32</a><span>Blue</span></div>
+    <details><summary><span><strong>The model obstructed the tested entry paths</strong><small>Placement refused · 147 placed · Step 20</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The builder rechecked which pieces had been set down.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the joined section</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 105,834 · 860 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 106,694</small></div></article><article class="entry open" id="case-033" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-033" aria-label="Link to case 33">33</a><span>Blue</span></div>
+    <details><summary><span><strong>The tested approaches did not clear the model</strong><small>Placement refused · 148 placed · Step 21</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The builder inspected the raised section and both installed plates.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the joined section</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 107,221 · 1,920 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 109,141</small></div></article><article class="entry open" id="case-034" data-plant="Blue" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-034" aria-label="Link to case 34">34</a><span>Blue</span></div>
+    <details><summary><span><strong>The builder could not locate the receiving section</strong><small>No next action · 151 placed · Step 22</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention checked four brackets and turned the panel around a loose piece.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the receiving section</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A fresh look alone cannot verify recovery. The next legal action must advance the build from a comparable start.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 110,078</small></div></article><article class="entry open" id="case-035" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-035" aria-label="Link to case 35">35</a><span>Blue</span></div>
+    <details><summary><span><strong>The table blocked the tested approaches</strong><small>Placement refused · 153 placed · Step 25</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention checked the exposed strip and kept the grip for a second press from below.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the joined section</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 112,369 · 327 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 112,696</small></div></article><article class="entry open" id="case-036" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-036" aria-label="Link to case 36">36</a><span>Blue</span></div>
+    <details><summary><span><strong>Release would have put the model through the table</strong><small>Placement refused · 162 placed · Step 30</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention measured the edge of a rotated plate.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the joined section</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 116,986 · 633 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 117,619</small></div></article><article class="entry open" id="case-037" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-037" aria-label="Link to case 37">37</a><span>Blue</span></div>
+    <details><summary><span><strong>The selected plate made no connection</strong><small>Placement refused · 163 placed · Step 31</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The builder used visible tile positions to distinguish identical plates.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the joined section</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 118,037 · 478 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 118,515</small></div></article><article class="entry open" id="case-038" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-038" aria-label="Link to case 38">38</a><span>Blue</span></div>
+    <details><summary><span><strong>Other pieces and the table blocked the sampled approaches</strong><small>Placement refused · 165 placed · Step 32</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention tracked the same receiver as the pickup order changed.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the joined section</dd></div><div><dt>At the stop</dt><dd>Right hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 120,320 · 539 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 120,859</small></div></article><article class="entry open" id="case-039" data-plant="Blue" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-039" aria-label="Link to case 39">39</a><span>Blue</span></div>
+    <details><summary><span><strong>The builder could not decide how to put the model down</strong><small>No next action · 174 placed · Step 34</small></span></summary>
+    <div class="sub"><p><b>Fixed route point.</b> The last resting position helped distinguish twin units and clear the view.</p>
+    <dl><div><dt>First request after restart</dt><dd>Read the booklet</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A fresh look alone cannot verify recovery. The next legal action must advance the build from a comparable start.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 125,074</small></div></article><article class="entry open" id="case-040" data-plant="Blue" data-status="Unverified" data-family="No next action">
+    <div class="num"><a href="#case-040" aria-label="Link to case 40">40</a><span>Blue</span></div>
+    <details><summary><span><strong>The search for the receiving panel stalled</strong><small>No next action · 174 placed · Step 35</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention checked wrist clearance and tried the opposite hand before the turn.</p>
+    <dl><div><dt>First request after restart</dt><dd>Find the receiving section</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A fresh look alone cannot verify recovery. The next legal action must advance the build from a comparable start.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 125,818</small></div></article><article class="entry open" id="case-041" data-plant="Blue" data-status="Unverified" data-family="Placement refused">
+    <div class="num"><a href="#case-041" aria-label="Link to case 41">41</a><span>Blue</span></div>
+    <details><summary><span><strong>The table obstructed the usual entry path</strong><small>Placement refused · 177 placed · Step 38</small></span></summary>
+    <div class="sub"><p><b>Preset for this situation.</b> The intervention tested an entry from above through aligned open sleeves.</p>
+    <dl><div><dt>First request after restart</dt><dd>Return a different piece</dd></div><div><dt>At the stop</dt><dd>Left hand holding a piece</dd></div><div><dt>Earlier matching refusal</dt><dd>frame 127,644 · 576 frames before the stop</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>Repeating a request would leave the physical question open. A comparable replay needs to seat the part and demonstrate safe support and release.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 128,220</small></div></article><article class="entry open" id="case-042" data-plant="Blue" data-status="Unverified" data-family="Interruption">
+    <div class="num"><a href="#case-042" aria-label="Link to case 42">42</a><span>Blue</span></div>
+    <details><summary><span><strong>The simulation stopped during a motion preview</strong><small>Interruption · 179 placed · Step 39</small></span></summary>
+    <div class="sub"><p><b>Error handling.</b> The run resumed from a saved state after a preview error. The precise instant of the error remains uncertain.</p>
+    <dl><div><dt>First request after restart</dt><dd>Inspect the piece</dd></div><div><dt>At the stop</dt><dd>Both hands free</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>A separate geometry check returned to empty hands at 179 placements. That result leaves recovery from the interruption unverified.</p></div></details>
+    <div class="state">Unverified</div>
+    <div class="place">Simulation only<small>Frame 129,484</small></div></article><article class="entry no" id="case-043" data-plant="Blue" data-status="Still failing" data-family="After placement 181">
+    <div class="num"><a href="#case-043" aria-label="Link to case 43">43</a><span>Blue</span></div>
+    <details><summary><span><strong>The next page required a free hand</strong><small>After placement 181 · 181 placed · Step 39</small></span></summary>
+    <div class="sub"><p><b>Separate continuation.</b> The original sequence ended here. A separate assisted continuation resumed from this point.</p>
+    <dl><div><dt>Assisted continuation</dt><dd>Set down the model</dd></div><div><dt>At the stop</dt><dd>Left hand holding the model</dd></div></dl>
+    <p><b>Replay evidence</b></p><p>At 181 placements, the model remained in the left hand and the replay could not put it down. In a separate test starting at 180, both hands became free. Two more looks still failed to identify the target, leaving the placement deferred.</p></div></details>
+    <div class="state">Still failing</div>
+    <div class="place">Simulation only<small>Frame 129,956</small></div></article>
+<p id="zero" hidden>No cases match these filters. Clear the filters to see the full history.</p></div>
+<p class="small muted">Time is measured from the first frame of the yellow booklet at 30 frames per second. A matching refusal or a long loop can help locate a problem. Either may begin after the original cause. The recording alone cannot show the details of a zero-time refusal.</p>
+</section>
+<section id="later"><p class="k">Separate evidence</p><h2>Four joins worked from prepared starts</h2>
+<p>In a later test, optional review let the builder connect sections at the saved stops for <a href="#case-005">Case 5</a>, <a href="#case-006">Case 6</a>, <a href="#case-007">Case 7</a> and <a href="#case-012">Case 12</a>. The simulator recorded four, six, six and two new connections respectively. With review disabled, the comparison runs issued no request at those decisions.</p>
+<p>Those tests began with earlier observations already available. From two earlier starts, the builder turned the page before the intended join. These conditional results add evidence to four existing cases and leave the primary counts unchanged.</p>
+<div class="links"><a href="../joins/index.html">Explore the joins</a><a href="../scenarios/index.html">Review scenarios</a><a href="../report/index.html#recovery">Recovery methods</a></div></section>
+<section id="plants"><p class="k">Two-plant outcomes</p><h2>217 placements with assistance</h2>
+<p>The original sequence reached 181 placements. An assisted continuation added 36 placements and 12 joins. Across the two plants the builder used 217 pieces, leaving six spares. The 154 substitutions of identical copies preserved the assigned designs and colors.</p>
+<div class="grid">
+<div class="card"><span class="tag amber">Yellow · Booklet 1</span><h3>43 steps on video</h3>
+<p>95 placements, 14 joins and two pours make up 111 intervals. Each has a raw and guided video. The 75,876 source frames run for 42 minutes and 9.2 seconds.</p>
+<p>There were 17 stalls and two planned pauses. At the final join, the fitted right hand overlaps a leaf. The warning clears after release.</p>
+<div class="links"><a href="../watch/index.html#e0001/raw/1">Watch from the pour</a><a href="../chapters/index.html">Browse 43 steps</a><a href="../watch/index.html#e0016/guided/75830">Last join</a></div></div>
+<div class="card"><span class="tag blue">Blue · Booklet 2</span><h3>44 simulated steps</h3>
+<p>122 placements, 24 joins and two pours make up 148 intervals. The blue simulation spans the remaining 76,058 frames. This site has no video of the blue plant.</p>
+<p>Blue accounts for 22 stalls, one interruption and the separate stop after placement 181. The counts include work before and after the change to the assisted continuation.</p>
+<div class="links"><a href="#case-020">First blue case</a><a href="#case-042">The interruption</a><a href="#case-043">The last stop</a></div></div></div>
+<div class="footnote"><h3>What the connections establish</h3><p>The simulation recorded 575 links between indexed connectors and 39 of 43 expected passive links. Seven passive links joined the yellow plant to the pot. Four other links failed the rotation check. These records describe how the simulator groups the pieces. Physical engagement still needs an independent check.</p>
+<p>The assisted build has no individually accepted benchmark pairs. Approval of selected clips does not cover the entire recording.</p></div>
+</section></main><footer><p>Independent simulation research &middot; <a href="../index.html#credits">Media and credits</a><br>LEGO&reg; is a trademark of the LEGO Group, which does not sponsor or endorse this project.</p><a class="back" href="#top">Back to top &uarr;</a></footer><script>
+'use strict';
+(()=>{
+const el=id=>document.getElementById(id);
+const form=el('filters'), term=el('term'), expand=el('expand');
+const names=['plant','status','family'], all=[...document.querySelectorAll('.entry')];
+const fold=s=>s.toLowerCase().replace(/,/g,'').replace(/\s+/g,' ').trim();
+const entries=all.map((node,i)=>({node,num:i+1,details:node.querySelector('details'),text:fold(['Case '+(i+1),node.id,node.dataset.plant,node.dataset.status,node.dataset.family,...Array.from(node.querySelectorAll('strong,small,p,dd,dt,.place,a'),a=>a.textContent)].join(' '))}));
+let visible=entries;
+function update(){
+  const open=visible.length>0&&visible.every(e=>e.details.open);
+  expand.textContent=open?'Collapse visible cases':'Expand visible cases';
+  expand.hidden=!visible.length;
+}
+function apply(){
+  const q=fold(term.value);
+  const match=q.match(/^(?:#?case[- ]*|#)?0*(\d{1,2})$/);
+  const words=q.split(' ');
+  visible=entries.filter(e=>{
+    const pass=names.every(k=>!el(k).value||el(k).value===e.node.dataset[k])&&
+      (match?e.num===Number(match[1]):words.every(w=>e.text.includes(w)));
+    e.node.hidden=!pass; return pass;
+  });
+  el('total').textContent=visible.length+' of '+entries.length+' cases';
+  el('zero').hidden=visible.length>0;update();
+}
+function clear(){term.value='';for(const k of names)el(k).value='';apply()}
+function reveal(){
+ const found=entries.find(e=>'#'+e.node.id===location.hash);
+ if(!found)return;
+ if(found.node.hidden)clear();
+ found.details.open=true;found.node.scrollIntoView({block:'start'});update();
+}
+form.addEventListener('input',apply);
+form.addEventListener('change',apply);
+form.addEventListener('reset',e=>{e.preventDefault();clear()});
+form.addEventListener('submit',e=>{e.preventDefault();apply()});
+expand.addEventListener('click',()=>{
+ const flag=visible.some(e=>!e.details.open);
+ for(const e of visible)e.details.open=flag;
+ update()
+});
+for(const e of entries)e.details.addEventListener('toggle',update);
+window.addEventListener('hashchange',reveal);
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#case-"]');
+ if(link&&location.hash===link.hash)reveal();
+});
+form.hidden=false;apply();reveal();
+})();
+</script></body></html>

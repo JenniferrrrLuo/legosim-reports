@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calibration and motion · LegoSim</title><style>:root{color-scheme:light;--paper:#f6f8f5;--ink:#163134;--accent:#08665f;--soft:#e3eee7;--rule:#d1dfd6;--muted:#4d6663;--warm:#fff2d5;--amber:#745113;font:16px/1.53 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}main,header,footer{width:min(1224px,93%);margin:auto}
+header,footer,.line,nav,.tools,.headline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer,.headline{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--rule)}footer{padding:22px 0 44px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #d18c20;outline-offset:3px}
+nav{font-size:14px;gap:18px}.brand{font-size:23px;letter-spacing:-.8px;display:flex;align-items:center;gap:10px;font-weight:760;text-decoration:none;color:var(--ink)}
+.brand i{background:radial-gradient(circle,#fff3c2 4px,transparent 4.6px) 0 0/50% 50% var(--accent);width:31px;height:31px;border-radius:9px}
+h1,h2,h3,h4,p,ul,dl{margin:0}h1{font-size:clamp(36px,4.3vw,60px);line-height:1.03;letter-spacing:-.048em;margin:10px 0 16px}
+h2{font-size:clamp(22px,2.3vw,28px);line-height:1.17;letter-spacing:-.035em;margin-top:6px}h3{font-size:19px;line-height:1.3;letter-spacing:-.025em;margin:6px 0 10px}
+h4{font-size:15px;margin:13px 0 4px}p+p{margin-top:10px}p{max-width:78ch}ul{padding-left:20px}li+li{margin-top:6px}
+.kicker{font-weight:720;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#175d54}
+.note,small,.fine{font-size:14px;color:var(--muted)}.fine{font-size:13px}.pill{border-radius:7px;background:var(--soft);color:#064b45;font-size:12px;font-weight:690;padding:4px 9px;display:inline-block}
+.pending,.stale,.experimental{background:var(--warm);color:var(--amber)}.historical{background:#edece6;color:#585847}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);gap:clamp(24px,4vw,56px);align-items:center;padding:36px 0 26px}
+.lead{padding:32px 0}.tools{margin-top:18px;gap:9px}
+button,input,select,.button{color:var(--accent);font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid #b7cfc4;background:white;text-decoration:none;min-height:39px;max-width:100%}
+button,.button,summary{cursor:pointer}button:hover,.button:hover{background:var(--soft)}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:#064b45}
+.hero video{width:100%;background:#132829;border-radius:12px;aspect-ratio:4/3;display:block}
+.card{background:#fff;border:1px solid var(--rule);border-radius:15px;padding:clamp(16px,2vw,26px);min-width:0}.panel{padding:20px;background:var(--soft);border-radius:14px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.value{font-size:clamp(24px,2.4vw,34px);font-weight:740;letter-spacing:-.04em;line-height:1.15;display:block;margin-bottom:5px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:start}
+.stack{display:grid;gap:16px;margin-bottom:24px;min-width:0}
+aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+aside a{display:block;padding:6px 10px;color:var(--muted);border-radius:7px;text-decoration:none}aside a:hover,aside a.active{background:#e1eee6;color:#064b45}
+aside .kicker{padding:8px 10px}.mobile{display:none}section,article,details{scroll-margin-top:16px}
+.headline{margin-bottom:12px}.sub{background:var(--paper);border-radius:10px;padding:13px 15px;margin-top:14px;font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.split>*{min-width:0}
+details{margin-top:13px;font-size:14px}summary{color:var(--accent);font-weight:640}summary+p,details[open]>*+*{margin-top:9px}
+pre,code{font:13px/1.56 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{background:#edf4f0;padding:12px 15px;border-radius:8px}dl{display:grid;grid-template-columns:minmax(95px,25%) 1fr;gap:6px 15px;font-size:14px}
+dt{color:var(--muted)}dd{margin:0;min-width:0}time,code{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;margin-top:12px}th,td{padding:9px 8px;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{color:var(--muted);font-size:13px}td:first-child{font-weight:540}.scroll{overflow:auto;max-width:100%}.scroll table{min-width:460px}#routes td{max-width:320px}input[type=search]{min-width:min(360px,100%);flex:1}
+.flow{display:grid;gap:6px}.flow div{display:flex;align-items:center;padding:9px 12px;gap:12px;background:white;border:1px solid var(--rule);border-radius:9px;font-size:14px}
+.flow b{background:var(--accent);color:white;display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%}
+.family{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+[hidden]{display:none!important}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:15px}aside{display:none}.mobile{display:flex;align-items:center;gap:10px;font-size:14px}.mobile select{max-width:78%}.hero{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.split{grid-template-columns:minmax(0,1fr)}nav{font-size:13px;gap:13px}header{gap:10px}}
+@media(max-width:560px){header{padding:14px 0}main,header,footer{width:94%}.stats{gap:8px;margin-bottom:16px}.lead{padding:23px 0}body{font-size:15px}.stack{gap:12px}.pill{font-size:11px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}.headline{gap:8px}nav{column-gap:13px;row-gap:6px}h2{font-size:22px}.card{border-radius:12px}}
+
+nav [aria-current]{font-weight:750;text-underline-offset:6px;text-decoration-thickness:2px}
+figure{margin:0}figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+article p+ul,article p+div,.stack h2+p,.family h3+p,.stack h2+ul{margin-top:12px}
+aside.card{padding:14px}.stack>.card,.sub,.stack>section,.stack>article,.layout>div{min-width:0;max-width:100%}
+.stack{grid-template-columns:minmax(0,1fr)}.headline h2{margin:0}.card:target{border-color:#4c9483}
+.stats .card{padding:clamp(14px,2vw,22px);font-size:14px}
+.note{margin-top:10px}.callout{padding:13px 16px;border-left:4px solid #bb7925;background:#fff5dc;border-radius:0 10px 10px 0;font-size:15px}
+.bars{display:flex;min-height:20px;border-radius:6px;overflow:hidden;margin:12px 0}.bars>span{border-right:1px solid white}
+.readout{font-size:14px;display:flex;flex-wrap:wrap;gap:10px 18px}.readout i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+#actions details{border-top:1px solid var(--rule);padding-top:10px}details[open]>summary{margin-bottom:9px}
+#actions details summary code{font-size:14px;color:#09544f}#actions small{display:block;margin-top:6px}
+.kicker+h2{margin-bottom:10px}.stats,.stack table,.sub,.value,.note{font-variant-numeric:tabular-nums}
+section .headline+.family{margin-top:14px}.family article h3{margin-top:4px}
+.flow div b{flex:0 0 28px}.axis{display:block;background:#e4eee7;margin-top:7px;height:6px;border-radius:6px;overflow:hidden}.axis span{display:block;height:100%;background:var(--accent)}
+.axis[data-alt] span{background:#975b12}.axis.late{background:#dbe6e1}
+@media(max-width:560px){.hero h1{font-size:clamp(31px,9vw,42px)}.tools a{font-size:13px}.stats .card{font-size:13px}.mobile{justify-content:space-between}.mobile select{min-width:0}.headline{align-items:flex-start}}
+</style></head><body id="top">
+<header><a class="brand" href="../../../index.html"><i aria-hidden="true"></i>LegoSim</a>
+<nav aria-label="Research report"><a href="../../index.html">Report</a><a href="../../drafts/real-set-defaults-methods/index.html" aria-current="page">Calibration</a><a href="../../drafts/visual-guidance-v1-recovered/taxonomy-streaming.html">Cue gallery</a><a href="../../../watch/index.html#e0001/raw/1">Watch the build</a></nav></header>
+<main><div class="lead"><div class="kicker">Calibration and simulation</div>
+<h1>From a reach to a release</h1>
+<p>The builder moves in phases. A short reach can end in a long press. These methods explain how observations inform movement timing, where the simulation imposes a limit and which choices remain experimental.</p>
+<div class="tools"><a class="button primary" href="#timing-laws">Inspect the timing models</a><a class="button" href="../../../watch/index.html#p0001/raw/333">Watch a placement</a></div></div><div class="layout"><aside class="card" aria-label="Report sections"><span class="kicker">In this report</span><a href="#active-default">Simulation settings</a><a href="#timing-laws">Motion and pauses</a><a href="#current-video-status">Example footage</a><a href="#version-check">Version check</a></aside><div class="stack"><label class="mobile">Jump to <select id="jump"><option value="#active-default">Simulation settings</option><option value="#timing-laws">Motion and pauses</option><option value="#current-video-status">Example footage</option><option value="#version-check">Version check</option></select></label><section id="active-default" class="card"><div class="kicker">Simulation settings</div><h2>Three clocks for a single pour</h2>
+<p>The real-set simulation profile tilts the pouch over 0.4 seconds and rocks it twice. It computes physics more often than it saves poses or displays images. This distinction matters when checking an instant of contact between displayed frames.</p>
+<div class="sub"><div class="split"><div><h3>One second of simulated time</h3>
+<p class="note">240 physics steps<span class="axis"><span style="width:100%"></span></span></p>
+<p class="note">60 recorded poses<span class="axis"><span style="width:25%"></span></span></p>
+<p class="note">30 displayed frames<span class="axis" data-alt><span style="width:12.5%"></span></span></p></div>
+<div><h3>Head and gaze</h3><p>The camera profile uses a 97.6° horizontal field of view, a 640 × 480 image and 16 rendering samples. The assumed head response is 0.18 seconds, with a command limit of 75° per second. These settings are engineering choices.</p></div></div></div>
+<h3>Two ways to choose a hand</h3>
+<p>One calibrated simulation profile uses an input probability of 30.83% for placing with the right hand and 80.83% for holding the build with one or both hands. Which placements are feasible changes the realized proportions.</p>
+<p>The experimental interactive builder samples a right-handed preference with probability 89% and chooses to hold the build with probability 90% when both support choices are feasible. These parameters apply at different decision points. Only the <a href="../../index.html#calibration">observed attachment counts</a> describe actual outcomes in the calibration sample.</p></section><section class="card" id="timing-laws"><div class="headline"><h2>Motion and pauses</h2><span class="pill">Calibrated</span></div><p>The motion model maps a phase’s observed rank to a duration on a fitted curve. Each phase uses the observations available for that phase. For example, there are 99 times for reaching the first touch and 129 times for releasing after contact. The table cannot be read as 129 complete trajectories.</p><div class="scroll"><table><thead><tr><th scope="col">Phase</th><th scope="col">Duration model</th><th scope="col">Observations</th></tr></thead><tbody><tr><td>Reach to first touch</td><td>Lognormal (μ = -0.5733, σ = 0.7599)</td><td>99</td></tr><tr><td>First touch to lift</td><td>Lognormal (μ = -1.2939, σ = 0.5613)</td><td>96</td></tr><tr><td>Carry to final approach</td><td>Lognormal mixture · 88.21% (μ = -1.0708, σ = 0.4579) + 11.79% (μ = 0.6088, σ = 0.6790)</td><td>111</td></tr><tr><td>Final approach to contact</td><td>Lognormal (μ = -1.5254, σ = 0.6704)</td><td>125</td></tr><tr><td>Contact to release</td><td>Gamma (shape = 2.3456, scale = 1.2965 s)</td><td>129</td></tr></tbody></table></div><details><summary>How an observed rank becomes a duration</summary><p><code>p = (L + (H − L)u) / N</code> and <code>T = F⁻¹(p)</code>. L counts observations shorter than the recorded duration. H includes ties. N is the sample size. The simulator shares one uniform draw u across phases of an action. F is the fitted cumulative distribution.</p><p>For a lognormal duration, ln(T) has mean μ and standard deviation σ with T in seconds. A mixture weights the component distributions. For the gamma fit, mean duration equals shape × scale. The planner can retime movement to respect wrist speed limits.</p></details><h3>When the builder pauses</h3><p>The calibration counts pauses lasting at least 0.5 s. The simulator compares a uniform draw with the probability for an eligible window and selects an observed duration that fits. The rate describes a pause. Looking at the booklet is one possible activity. These rates alone cannot tell us when the builder read a drawing.</p><div class="scroll"><table><thead><tr><th scope="col">Opportunity</th><th scope="col">Window</th><th scope="col">Pause probability</th></tr></thead><tbody><tr><td>In hand</td><td>Below 0.5 s</td><td>0.00%</td></tr><tr><td>In hand</td><td>From 0.5 s to under 2 s</td><td>1.72%</td></tr><tr><td>In hand</td><td>2 s or longer</td><td>85.71%</td></tr><tr><td>Between actions</td><td>All eligible windows</td><td>11.94%</td></tr></tbody></table></div></section><section id="current-video-status" class="card"><div class="kicker">Example footage</div><h2>What can be inspected?</h2>
+<p>The yellow-pot player pairs a raw video with a guided rendering of the same event. It can illustrate the motions discussed here.</p>
+<div class="tools"><a class="button" href="../../../watch/index.html#e0001/raw/1">Watch the pour</a><a class="button" href="../../../watch/index.html#p0001/raw/379">Watch the approach</a><a class="button" href="../../../watch/index.html#p0004/guided/1150">Watch a booklet check</a></div>
+<p class="note">A separate 27-example study called for paired head and gaze views. At the methods review, 0 of 27 had a verified pair and 0 had a recorded visual review. The yellow-pot raw and guided pairs cannot answer this head-versus-gaze question.</p></section>
+<section class="card" id="version-check"><div class="kicker">Version check</div><h2>When should these numbers be reused?</h2>
+<p>The reviewed settings and fitted timing curves agreed with the archived methods. Some underlying behavior changed, including gravity and head attention. Reusing the fitted curves leaves open whether the newer system produces the same images or physical outcomes.</p>
+<div class="callout">To compare two versions, keep the action and camera conditions fixed, then check phase times, contact and visibility separately.</div></section>
+</div></div></main>
+<footer><span>Simulated assembly · Happy Plants · Booklet 1</span><nav aria-label="More reports"><a href="../../../index.html#reports">All reports</a><a href="#top">Back to top</a></nav></footer>
+<script>const jump=document.getElementById("jump");
+if(jump)jump.addEventListener("change",()=>{location.hash=jump.value});
+function sync(){
+ const key=location.hash;
+ const target=document.getElementById(key.slice(1));
+ if(target){
+   for(let e=target;e;e=e.parentElement){if(e.tagName==="DETAILS")e.open=true}
+   target.scrollIntoView({block:"start"});
+ }
+ document.querySelectorAll("aside a").forEach(a=>a.classList.toggle("active",a.hash===key));
+ if(jump&&Array.from(jump.options).some(o=>o.value===key))jump.value=key;
+}
+window.addEventListener("hashchange",sync);sync();</script></body></html>
